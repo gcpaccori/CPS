@@ -23,10 +23,23 @@
     <div class="acciones">${externo(p.url, `Entrar<span class="oculto"> a ${esc(p.nombre)}</span>`, 'boton')}<a class="enlace" href="#/proyecto/${p.id}">Ver avance<span class="oculto"> de ${esc(p.nombre)}</span></a></div>
   </article>`
 
-  const tabla = p => `<div class="tabla" role="table" aria-label="Datos de ${esc(p.nombre)}">
-    <div class="fila enc" role="row"><span role="columnheader">Dato</span><span role="columnheader">Hoy</span><span role="columnheader">Lo que lo reemplaza</span></div>
-    ${avance[p.id].falta.map(x => `<div class="fila" role="row"><span role="cell"><b>${esc(x.nombre)}</b>${x.quien ? `<small>${esc(x.quien)}</small>` : ''}</span><span role="cell" data-l="Hoy">${x.listo ? '<span class="listo">Listo</span>' : esc(x.hoy)}</span><span role="cell" data-l="Lo reemplaza">${esc(x.real)}</span></div>`).join('')}
+  const ESTADOS = [
+    ['Smoke', 'Dato inventado. Ocupa el lugar del real para que el sistema ya se pueda usar.'],
+    ['Generado', 'Lo hicimos nosotros y ya se ve. Falta confirmarlo o cambiarlo por lo definitivo.'],
+    ['Falta', 'Está vacío. El lugar ya está listo para recibirlo.']
+  ]
+  const estado = x => { const e = x.listo ? 'Listo' : x.estado; return `<span class="marca-e ${e.toLowerCase()}">${esc(e)}</span>` }
+  const COLUMNAS = ['Dato', 'Estado', 'Qué hay hoy', 'Qué falta para que sea real', 'Para qué sirve']
+  const fila = x => `<div class="fila" role="row"><span role="cell"><b>${esc(x.nombre)}</b>${x.quien ? `<small>Lo entrega ${esc(x.quien)}</small>` : ''}</span>${
+    [estado(x), x.listo ? 'Completado' : esc(x.hoy), x.listo ? 'Nada' : esc(x.real), esc(x.uso || '')].map((c, i) => `<span role="cell" data-l="${COLUMNAS[i + 1]}">${c}</span>`).join('')}</div>`
+  const tabla = p => {
+    const lista = avance[p.id].falta
+    const categorias = [...new Set(lista.map(x => x.categoria))]
+    return `<div class="tabla" role="table" aria-label="Datos de ${esc(p.nombre)}">
+    <div class="fila enc" role="row">${COLUMNAS.map(t => `<span role="columnheader">${t}</span>`).join('')}</div>
+    ${categorias.map(c => `<div role="rowgroup">${c ? `<div class="categoria" role="row"><h3 role="cell">${esc(c)}</h3></div>` : ''}${lista.filter(x => x.categoria === c).map(fila).join('')}</div>`).join('')}
   </div>`
+  }
 
   function vistaProyectos() {
     return `<div class="titulo"><h1>Nuestros ${fichas.length} proyectos</h1><p>Entra a cada uno o mira cuánto le falta.</p></div>
@@ -46,9 +59,10 @@
   }
 
   function vistaDatos() {
-    const total = fichas.reduce((n, p) => n + faltan(p), 0)
+    const todos = fichas.flatMap(p => avance[p.id].falta), total = todos.filter(x => !x.listo).length
     return `<div class="titulo"><h1>${total ? `${total === 1 ? 'Falta 1 punto' : `Faltan ${total} puntos`} entre los ${fichas.length} proyectos` : 'No falta nada'}</h1>
-    <p>Los sistemas ya funcionan con datos smoke, que son inventados. Conviene empezar por la base de Farmacia: sus productos sirven para el Auditor, la Calculadora, Jet Farm y la Droguería.</p></div>
+    <p>Conviene empezar por la base de Farmacia: sus productos sirven para el Auditor, la Calculadora, Jet Farm y la Droguería.</p></div>
+    <dl class="guia">${ESTADOS.map(([e, t]) => `<div><dt><span class="marca-e ${e.toLowerCase()}">${e}</span> <b>${todos.filter(x => !x.listo && x.estado === e).length}</b></dt><dd>${t}</dd></div>`).join('')}</dl>
     ${fichas.map(p => `<section><div class="cabeza"><h2><a href="#/proyecto/${p.id}">${esc(p.nombre)}</a></h2>${p.datos ? externo(p.url + p.datos, `Cargar los datos reales<span class="oculto"> de ${esc(p.nombre)}</span>`, 'enlace') : ''}</div>${tabla(p)}</section>`).join('')}`
   }
 

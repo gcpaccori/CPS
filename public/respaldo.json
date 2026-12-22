@@ -1,5 +1,5 @@
 {
- "al": "2026-12-22T21:43:29.984Z",
+ "al": "2026-12-22T21:54:03.492Z",
  "fichas": [
   {
    "id": "auditor",
@@ -98,39 +98,59 @@
    "cambio": "2026-12-22T21:22:17Z",
    "falta": [
     {
+     "categoria": "Lo que registra el médico",
      "nombre": "Atenciones",
-     "hoy": "50 filas smoke",
-     "real": "Sistema de historias clínicas y admisión",
+     "estado": "Smoke",
+     "hoy": "50 atenciones inventadas",
+     "real": "Atenciones de la clínica con servicio, diagnóstico y seguro, sin nombre ni documento del paciente",
+     "uso": "Es la lista que se revisa",
+     "quien": "Admisión",
      "listo": false
     },
     {
+     "categoria": "Lo que registra el médico",
      "nombre": "Historias clínicas",
-     "hoy": "50 filas smoke",
-     "real": "Sistema de historias clínicas",
+     "estado": "Smoke",
+     "hoy": "50 historias inventadas",
+     "real": "Lo que el médico escribió en cada atención: anamnesis, antecedentes y alergias",
+     "uso": "Ahí se busca la frase que cumple cada requisito",
      "listo": false
     },
     {
+     "categoria": "Lo que registra el médico",
      "nombre": "Órdenes y consumos",
-     "hoy": "160 filas smoke",
-     "real": "Recetas, informe operatorio y hoja de consumo",
+     "estado": "Smoke",
+     "hoy": "160 órdenes inventadas",
+     "real": "Recetas, exámenes y hoja de consumo de esas mismas atenciones",
+     "uso": "Es lo que la historia tiene que justificar",
      "listo": false
     },
     {
-     "nombre": "Medicamentos, estudios y materiales",
-     "hoy": "94 filas smoke",
-     "real": "Base de farmacia y logística",
-     "listo": false
-    },
-    {
-     "nombre": "Diagnósticos principales",
-     "hoy": "50 filas smoke",
-     "real": "Los 50 diagnósticos principales",
-     "listo": false
-    },
-    {
+     "categoria": "Lo que se debe cumplir",
      "nombre": "Reglas del manual médico",
-     "hoy": "20 filas smoke",
-     "real": "Manual médico",
+     "estado": "Smoke",
+     "hoy": "20 reglas inventadas",
+     "real": "El manual médico: qué debe constar para cada diagnóstico y orden",
+     "uso": "Decide si una atención se puede registrar",
+     "listo": false
+    },
+    {
+     "categoria": "Lo que se debe cumplir",
+     "nombre": "Diagnósticos principales",
+     "estado": "Smoke",
+     "hoy": "50 códigos CIE-10 reales, con frecuencias inventadas",
+     "real": "Los 50 diagnósticos que más atiende la clínica",
+     "uso": "Dice por cuáles reglas empezar",
+     "listo": false
+    },
+    {
+     "categoria": "Productos",
+     "nombre": "Medicamentos, estudios y materiales",
+     "estado": "Smoke",
+     "hoy": "94 productos y estudios inventados",
+     "real": "La lista de Farmacia y Logística, con el código que ya usan",
+     "uso": "Reconoce lo que el médico ordenó",
+     "quien": "Farmacia y Logística",
      "listo": false
     }
    ]
@@ -139,59 +159,83 @@
    "cambio": "2026-12-22T21:16:17Z",
    "falta": [
     {
+     "categoria": "Productos y proveedores",
      "nombre": "Catálogo de productos",
-     "hoy": "100 productos inventados",
-     "real": "Código, nombre, principio activo, presentación, categoría, unidad de medida",
+     "estado": "Smoke",
+     "hoy": "100 productos inventados, del M101 al M200",
+     "real": "La lista de productos de Farmacia, con su código, nombre, presentación y categoría",
+     "uso": "Admisión elige de esta lista lo que pide el médico",
      "quien": "Farmacia y Sistemas",
      "listo": false
     },
     {
-     "nombre": "Histórico de compras y precios",
-     "hoy": "Precios de lista inventados",
-     "real": "Fecha, código de producto, proveedor, cantidad, moneda, precio unitario, referencia de factura",
-     "quien": "Farmacia y Logística",
-     "listo": false
-    },
-    {
-     "nombre": "Proveedores",
-     "hoy": "Andes Médica, Suministros Sur y Nexo Salud",
-     "real": "Razón social, RUC, contacto, correo, teléfono, categorías que vende",
-     "quien": "Logística",
-     "listo": false
-    },
-    {
-     "nombre": "Porcentajes por aseguradora",
-     "hoy": "Andino +20 %, Valle +8 % y uno sin tarifa",
-     "real": "Aseguradora, categoría, porcentaje sobre el costo, descuento, impuesto, cobertura, vigente desde, vigente hasta, aprobación automática",
-     "quien": "Contabilidad y Gerencia",
-     "listo": false
-    },
-    {
-     "nombre": "Atenciones cerradas de ejemplo",
-     "hoy": "50 atenciones inventadas, AT-401 a AT-450",
-     "real": "Código de atención, aseguradora, código de material, cantidad solicitada, entregada, usada, devuelta, costo unitario, precio de venta unitario, total facturado por línea",
-     "quien": "Admisión, Materiales y Contabilidad",
-     "listo": false
-    },
-    {
+     "categoria": "Productos y proveedores",
      "nombre": "Material quirúrgico y osteosíntesis",
-     "hoy": "Tornillos y placas de muestra",
-     "real": "Código, descripción, tipo, zona del cuerpo, medida, unidad o set, si se puede devolver, proveedor",
+     "estado": "Smoke",
+     "hoy": "Un tornillo y una placa de muestra",
+     "real": "La lista de placas, tornillos y sets, con medida, zona del cuerpo y si se pueden devolver",
+     "uso": "El médico pide el material exacto de cada cirugía",
      "quien": "Traumatología, Centro quirúrgico y proveedores",
      "listo": false
     },
     {
-     "nombre": "Usuarios y responsables",
-     "hoy": "El selector «Ver como»",
-     "real": "Área, cargo, correo institucional, turno, qué aprueba",
-     "quien": "Gerencia",
+     "categoria": "Productos y proveedores",
+     "nombre": "Proveedores",
+     "estado": "Smoke",
+     "hoy": "3 empresas inventadas: Andes Médica, Suministros Sur y Nexo Salud",
+     "real": "Los proveedores actuales, con RUC, contacto y qué vende cada uno",
+     "uso": "Cada solicitud llega a quien vende ese material",
+     "quien": "Logística",
      "listo": false
     },
     {
+     "categoria": "Precios",
+     "nombre": "Histórico de compras y precios",
+     "estado": "Smoke",
+     "hoy": "Un precio inventado por producto y proveedor",
+     "real": "Lo que la clínica ya pagó: fecha, producto, proveedor, cantidad y precio de cada factura",
+     "uso": "Permite saber si una cotización está cara",
+     "quien": "Farmacia y Logística",
+     "listo": false
+    },
+    {
+     "categoria": "Precios",
+     "nombre": "Porcentajes por aseguradora",
+     "estado": "Smoke",
+     "hoy": "2 convenios inventados, Andino +20 % y Valle +8 %, y uno sin tarifa",
+     "real": "El porcentaje que se suma al costo según el convenio de cada seguro, con descuento, impuesto y cobertura",
+     "uso": "Con esto el precio sale solo, también de madrugada",
+     "quien": "Contabilidad y Gerencia",
+     "listo": false
+    },
+    {
+     "categoria": "Atenciones y cobro",
+     "nombre": "Atenciones cerradas de ejemplo",
+     "estado": "Smoke",
+     "hoy": "50 atenciones inventadas, de la AT-401 a la AT-450",
+     "real": "10 atenciones ya cobradas, sin datos del paciente: qué se pidió, usó y devolvió, y cuánto se facturó",
+     "uso": "Comprueba que la calculadora llega al mismo total que la clínica",
+     "quien": "Admisión, Materiales y Contabilidad",
+     "listo": false
+    },
+    {
+     "categoria": "Atenciones y cobro",
      "nombre": "Facturación",
-     "hoy": "Números simulados, SIM-",
-     "real": "Sistema que emite, serie, tipo de comprobante, impuesto aplicado, cómo se corrige uno emitido",
+     "estado": "Smoke",
+     "hoy": "Comprobantes simulados, con números que empiezan en SIM",
+     "real": "Con qué sistema se emiten las facturas, sus series y cómo se corrige una ya emitida",
+     "uso": "Une cada atención con su factura y evita cobrar dos veces",
      "quien": "Contabilidad",
+     "listo": false
+    },
+    {
+     "categoria": "Personas",
+     "nombre": "Usuarios y responsables",
+     "estado": "Smoke",
+     "hoy": "Un selector que simula las áreas, sin usuarios",
+     "real": "Quién entra por cada área y turno, con su correo institucional y qué puede aprobar",
+     "uso": "Cada persona tendrá su acceso y verá solo lo suyo",
+     "quien": "Gerencia",
      "listo": false
     }
    ]
@@ -200,51 +244,83 @@
    "cambio": "2026-12-22T21:16:29Z",
    "falta": [
     {
+     "categoria": "Productos y proveedores",
      "nombre": "Productos",
-     "hoy": "100 insumos del corte común, 8 medicamentos y el equipo de jeringa",
-     "real": "Exportación del sistema de Farmacia: código, principio activo, presentación y categoría. Quedaron en sacar los 100 más comprados.",
+     "estado": "Smoke",
+     "hoy": "109 productos: 100 insumos, 8 medicamentos y una jeringa electrónica",
+     "real": "Los 100 productos más comprados por Farmacia, con código, principio activo, marca y presentación",
+     "uso": "Es la lista de lo que se compra y permite comparar genérico con marca",
+     "quien": "Farmacia",
      "listo": false
     },
     {
+     "categoria": "Productos y proveedores",
      "nombre": "Proveedores",
-     "hoy": "3 proveedores nacionales y 1 del exterior",
-     "real": "Lista de proveedores actuales de la clínica, con país y contacto de ventas.",
+     "estado": "Smoke",
+     "hoy": "4 empresas inventadas, 3 del Perú y 1 del exterior",
+     "real": "Los proveedores actuales de la clínica, con país y contacto de ventas",
+     "uso": "A ellos se les pide cotización y se les evalúa",
+     "quien": "Logística",
      "listo": false
     },
     {
+     "categoria": "Productos y proveedores",
      "nombre": "Precios anteriores",
-     "hoy": "6 meses de ofertas por producto y proveedor",
-     "real": "Compras de la clínica con fecha, proveedor, cantidad y precio. Salen de los ingresos con factura.",
+     "estado": "Smoke",
+     "hoy": "6 meses de ofertas inventadas",
+     "real": "Las compras de los últimos 12 meses: fecha, proveedor, cantidad y precio",
+     "uso": "Compara mes a mes y calcula el precio esperado",
+     "quien": "Farmacia y Logística",
      "listo": false
     },
     {
+     "categoria": "Compras en curso",
      "nombre": "Pedidos de farmacia",
-     "hoy": "7 pedidos de Cusco y Valle",
-     "real": "Petitorios pendientes de cada farmacia. Después se registran aquí.",
+     "estado": "Smoke",
+     "hoy": "7 pedidos inventados de Cusco y Valle",
+     "real": "Lo que cada farmacia ha pedido y todavía no recibe",
+     "uso": "Dice qué falta comprar",
+     "quien": "Cada farmacia",
      "listo": false
     },
     {
+     "categoria": "Compras en curso",
      "nombre": "Órdenes de compra",
-     "hoy": "5 órdenes en distintas etapas",
-     "real": "Solo las compras abiertas. Las nuevas nacen aquí al elegir una oferta.",
+     "estado": "Smoke",
+     "hoy": "5 órdenes inventadas, en distintas etapas",
+     "real": "Las compras ya aprobadas que siguen abiertas, con precio y fecha pactada",
+     "uso": "Sigue cada entrega y avisa los atrasos",
+     "quien": "Logística",
      "listo": false
     },
     {
-     "nombre": "Ingresos al almacén",
-     "hoy": "4 ingresos, dos con lote",
-     "real": "Ingresos de las compras abiertas. Hoy Farmacia los anota con la factura o la guía.",
-     "listo": false
-    },
-    {
-     "nombre": "Facturas y pagos",
-     "hoy": "1 factura por pagar",
-     "real": "Facturas pendientes de Contabilidad.",
-     "listo": false
-    },
-    {
+     "categoria": "Compras en curso",
      "nombre": "Trámites de importación",
-     "hoy": "Trámites de la jeringa electrónica",
-     "real": "Modelo exacto de la jeringa, que Gerencia quedó en pasar, y requisitos de DIGEMID y aduanas para ese modelo.",
+     "estado": "Smoke",
+     "hoy": "Los 6 pasos para importar una jeringa electrónica",
+     "real": "El modelo exacto de la jeringa y los permisos de DIGEMID y aduanas que necesita",
+     "uso": "Sigue la importación hasta que llega al almacén",
+     "quien": "Gerencia y Logística",
+     "listo": false
+    },
+    {
+     "categoria": "Almacén y pagos",
+     "nombre": "Ingresos al almacén",
+     "estado": "Smoke",
+     "hoy": "4 ingresos inventados",
+     "real": "Lo que ya llegó de las compras abiertas, con guía, lote y vencimiento",
+     "uso": "Da las existencias y despacha primero lo que vence antes",
+     "quien": "Farmacia",
+     "listo": false
+    },
+    {
+     "categoria": "Almacén y pagos",
+     "nombre": "Facturas y pagos",
+     "estado": "Smoke",
+     "hoy": "1 factura inventada por pagar",
+     "real": "Las facturas de proveedores que están pendientes de pago",
+     "uso": "Muestra cuánto se debe y cuándo vence",
+     "quien": "Contabilidad",
      "listo": false
     }
    ]
@@ -254,39 +330,51 @@
    "falta": [
     {
      "nombre": "Cuenta para donaciones",
-     "hoy": "Vacía, no se muestra ninguna cuenta",
+     "estado": "Falta",
+     "hoy": "Vacía. La página para donar ya está hecha",
      "real": "Titular, banco y CCI confirmados",
+     "uso": "Recibir donaciones",
      "listo": false
     },
     {
      "nombre": "Contacto",
-     "hoy": "Vacío, el formulario no aparece",
+     "estado": "Falta",
+     "hoy": "Vacío. El formulario aparece al completarlo",
      "real": "Correo, teléfono, WhatsApp y dirección",
+     "uso": "Que las personas puedan escribir a la ONG",
      "listo": false
     },
     {
      "nombre": "Datos legales",
-     "hoy": "Por confirmar",
+     "estado": "Falta",
+     "hoy": "Vacíos",
      "real": "Razón social, RUC, partida y representante",
+     "uso": "Dar confianza a quien dona",
      "listo": false
     },
     {
      "nombre": "Logo y fotos",
+     "estado": "Generado",
      "hoy": "Logo provisional y fotos de licencia libre",
      "real": "Logo final y fotos propias",
+     "uso": "Mostrar el trabajo real de la ONG",
      "quien": "Marketing",
      "listo": false
     },
     {
      "nombre": "Libro de Reclamaciones",
-     "hoy": "Se ve la hoja, pero todavía no recibe reclamos",
+     "estado": "Generado",
+     "hoy": "La hoja está hecha, pero todavía no recibe reclamos",
      "real": "Responsable, canal de recepción y numeración",
+     "uso": "Recibir y responder reclamos",
      "listo": false
     },
     {
      "nombre": "Aparecer en Google",
-     "hoy": "Oculto mientras está en revisión",
+     "estado": "Generado",
+     "hoy": "El sitio está hecho y oculto mientras se revisa",
      "real": "Visto bueno para lanzarlo",
+     "uso": "Las personas podrán encontrarlo",
      "listo": false
     }
    ]
@@ -296,38 +384,50 @@
    "falta": [
     {
      "nombre": "WhatsApp",
+     "estado": "Falta",
      "hoy": "Vacío",
-     "real": "Número que recibe las cotizaciones",
+     "real": "Número de la empresa",
+     "uso": "Recibir las solicitudes de cotización",
      "listo": false
     },
     {
      "nombre": "Correo",
+     "estado": "Falta",
      "hoy": "Vacío",
      "real": "Correo corporativo",
+     "uso": "Recibir solicitudes y documentos",
      "listo": false
     },
     {
      "nombre": "Teléfono",
+     "estado": "Falta",
      "hoy": "Vacío",
-     "real": "Teléfono de atención",
+     "real": "Número de atención",
+     "uso": "Atender traslados urgentes",
      "listo": false
     },
     {
      "nombre": "Domicilio",
+     "estado": "Falta",
      "hoy": "Vacío",
      "real": "Como figura en la ficha RUC",
+     "uso": "Completar la información legal",
      "listo": false
     },
     {
      "nombre": "Libro de Reclamaciones",
-     "hoy": "Se ve la hoja, pero todavía no recibe reclamos",
+     "estado": "Generado",
+     "hoy": "La hoja está hecha, pero todavía no recibe reclamos",
      "real": "Responsable, canal de recepción y numeración",
+     "uso": "Recibir y responder reclamos",
      "listo": false
     },
     {
      "nombre": "Aparecer en Google",
-     "hoy": "Oculto mientras está en revisión",
+     "estado": "Generado",
+     "hoy": "El sitio está hecho y oculto mientras se revisa",
      "real": "Visto bueno para lanzarlo",
+     "uso": "Las personas podrán encontrarlo",
      "listo": false
     }
    ]
@@ -337,63 +437,81 @@
    "falta": [
     {
      "nombre": "Productos",
+     "estado": "Smoke",
      "hoy": "12 productos de ejemplo",
      "real": "Los 100 más comprados, con código y presentación",
+     "uso": "Que el cliente elija productos que sí se venden",
      "quien": "Farmacia y Logística",
      "listo": false
     },
     {
      "nombre": "Correo y WhatsApp",
-     "hoy": "Vacíos, no aparece el botón de envío",
-     "real": "Canales que reciben requerimientos y ofertas",
+     "estado": "Falta",
+     "hoy": "Vacíos. El botón de envío aparece al completarlos",
+     "real": "Correo y número de la empresa",
+     "uso": "Recibir requerimientos y ofertas",
      "quien": "Gerencia",
      "listo": false
     },
     {
      "nombre": "Domicilio fiscal",
-     "hoy": "Por confirmar",
+     "estado": "Falta",
+     "hoy": "Dice «Por confirmar»",
      "real": "Domicilio registrado",
+     "uso": "Completar la información legal",
      "quien": "Gerencia",
      "listo": false
     },
     {
      "nombre": "Autorización sanitaria",
-     "hoy": "Por confirmar",
+     "estado": "Falta",
+     "hoy": "Dice «Por confirmar»",
      "real": "Número de autorización de DIGEMID",
+     "uso": "Demostrar que la droguería está autorizada",
      "quien": "Dirección técnica",
      "listo": false
     },
     {
      "nombre": "Buenas Prácticas de Almacenamiento",
-     "hoy": "Por confirmar",
+     "estado": "Falta",
+     "hoy": "Dice «Por confirmar»",
      "real": "Número de certificado",
+     "uso": "Demostrar que los productos se guardan bien",
      "quien": "Dirección técnica",
      "listo": false
     },
     {
      "nombre": "Razón social, RUC y objeto social",
-     "hoy": "Publicados sin cotejar, y falta el objeto social",
+     "estado": "Generado",
+     "hoy": "Razón social y RUC puestos sin cotejar. Falta el objeto social",
      "real": "Estatuto de la empresa",
+     "uso": "Que los datos legales sean correctos",
      "quien": "Legal",
      "listo": false
     },
     {
      "nombre": "Logo y fotos",
+     "estado": "Generado",
      "hoy": "Nombre en texto y fotos de licencia libre",
      "real": "Logo final y fotos propias",
+     "uso": "Mostrar los productos y el almacén reales",
      "quien": "Marketing",
      "listo": false
     },
     {
      "nombre": "Libro de Reclamaciones",
-     "hoy": "Se ve la hoja, pero todavía no recibe reclamos",
+     "estado": "Generado",
+     "hoy": "La hoja está hecha, pero todavía no recibe reclamos",
      "real": "Responsable, canal de recepción y numeración",
+     "uso": "Recibir y responder reclamos",
      "listo": false
     },
     {
      "nombre": "Aparecer en Google",
-     "hoy": "Oculto mientras está en revisión",
+     "estado": "Generado",
+     "hoy": "El sitio está hecho y oculto mientras se revisa",
      "real": "Visto bueno para lanzarlo",
+     "uso": "Las personas podrán encontrarlo",
      "listo": false
     }
    ]

@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { proyectos } from '../lib/proyectos.js'
+import { datos, explicar } from '../lib/datos.js'
 import { fichas, pendientes } from '../lib/avance.js'
 
 const de = id => proyectos.find(p => p.id === id)
@@ -20,6 +21,17 @@ test('cada proyecto tiene miniatura, pendientes y fecha', () => {
     assert.ok(respaldo.proyectos[p.id].falta.every(x => x.nombre && x.hoy && x.real), p.id)
     assert.ok(Date.parse(respaldo.proyectos[p.id].cambio), p.id)
   }
+})
+
+test('cada dato dice su estado y para qué sirve; los de los sistemas, además, su categoría', () => {
+  for (const p of proyectos) assert.ok(respaldo.proyectos[p.id].falta.every(x => ['Smoke', 'Generado', 'Falta'].includes(x.estado) && x.uso), p.id)
+  for (const [id, categorias] of Object.entries(datos)) {
+    const lista = respaldo.proyectos[id].falta
+    assert.equal(lista.length, Object.values(categorias).flat().length, id)
+    assert.ok(lista.every(x => x.categoria !== 'Otros' && x.estado === 'Smoke'), id)
+  }
+  const [nuevo] = explicar('auditor', [{ nombre: 'Tabla nueva', hoy: '3 filas', real: 'Sistema' }])
+  assert.deepEqual(nuevo, { categoria: 'Otros', estado: 'Smoke', nombre: 'Tabla nueva', hoy: '3 filas', real: 'Sistema' })
 })
 
 test('completar un dato en su repositorio lo marca como listo', () => {
