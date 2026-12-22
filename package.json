@@ -1,0 +1,10 @@
+{
+  "name": "cps-central",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "respaldo": "node respaldo.js",
+    "miniaturas": "node miniaturas.js",
+    "test": "node --test pruebas/*.js"
+  }
+}

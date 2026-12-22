@@ -1,0 +1,402 @@
+{
+ "al": "2026-12-22T21:43:29.984Z",
+ "fichas": [
+  {
+   "id": "auditor",
+   "grupo": "sistemas",
+   "nombre": "Auditor",
+   "url": "https://cps-auditor.vercel.app",
+   "datos": "/#/datos",
+   "resumen": "Revisa que la historia clínica sustente cada orden antes de registrarla.",
+   "avance": "El flujo completo funciona con datos smoke",
+   "funciona": [
+    "Lista de atenciones con lo que falta en cada una",
+    "Reconoce en la historia la frase que cumple cada requisito",
+    "No deja registrar una atención con requisitos pendientes",
+    "Formulario para cargar las reglas del manual médico",
+    "Historial con la frase y la regla que sustentó cada registro"
+   ]
+  },
+  {
+   "id": "calculadora",
+   "grupo": "sistemas",
+   "nombre": "Calculadora",
+   "url": "https://cps-calculadora.vercel.app",
+   "datos": "/#/datos",
+   "resumen": "Da el precio de los materiales de una atención a cualquier hora y cierra lo que se usó.",
+   "avance": "El flujo completo funciona con datos smoke",
+   "funciona": [
+    "Admisión sube la orden y pide los materiales",
+    "El proveedor cotiza en el mismo sistema",
+    "El precio sale solo, según el convenio de cada aseguradora",
+    "Entregas, devoluciones y consumo por material",
+    "Liquidación con comprobante simulado"
+   ]
+  },
+  {
+   "id": "jet-farm",
+   "grupo": "sistemas",
+   "nombre": "Jet Farm, compras",
+   "url": "https://jet-farm-cps.vercel.app",
+   "datos": "/#/datos",
+   "resumen": "Pide, compara y compra los productos de farmacia, y controla el almacén.",
+   "avance": "El flujo completo funciona con datos smoke",
+   "funciona": [
+    "Pedidos de cada farmacia",
+    "Comparación de ofertas y precio esperado del mes siguiente",
+    "Órdenes con firma, atrasos y trámites de importación",
+    "Almacén con lotes y vencimientos",
+    "Facturas, pagos y saldos"
+   ]
+  },
+  {
+   "id": "ong",
+   "grupo": "sitios",
+   "nombre": "One Sky Peru, ONG",
+   "url": "https://cps-ong.vercel.app/?lang=es",
+   "resumen": "Presenta la ONG y su trabajo, y recibe donaciones y voluntarios.",
+   "avance": "13 páginas en español e inglés",
+   "funciona": [
+    "Portada, nosotros y programas",
+    "Prevención, emergencias y capacitación",
+    "Objetivos de Desarrollo Sostenible y transparencia",
+    "Página para donar, lista para recibir la cuenta",
+    "Formas de participar y contacto"
+   ]
+  },
+  {
+   "id": "aviacion",
+   "grupo": "sitios",
+   "nombre": "Jet Farm Aviación",
+   "url": "https://cps-jet-farm-aviacion.vercel.app/?lang=es",
+   "resumen": "Ofrece traslado aeromédico de cama a cama y vuelos chárter.",
+   "avance": "6 páginas en español e inglés",
+   "funciona": [
+    "Mapa para elegir origen y destino, con tiempo estimado",
+    "Traslado aeromédico de cama a cama",
+    "Vuelos chárter y aeropuertos de altura",
+    "Solicitud de cotización para copiar o imprimir"
+   ]
+  },
+  {
+   "id": "drogueria",
+   "grupo": "sitios",
+   "nombre": "Jet Farm Droguería",
+   "url": "https://cps-jet-farm-drogueria.vercel.app/?lang=es",
+   "resumen": "Muestra el catálogo biomédico y arma pedidos de cotización.",
+   "avance": "7 páginas en español e inglés",
+   "funciona": [
+    "Catálogo de equipos, medicamentos, vacunas e insumos",
+    "Requerimiento que se descarga en PDF, CSV o texto",
+    "Ficha para que un proveedor ofrezca productos",
+    "Calidad sanitaria e información legal"
+   ]
+  }
+ ],
+ "proyectos": {
+  "auditor": {
+   "cambio": "2026-12-22T21:22:17Z",
+   "falta": [
+    {
+     "nombre": "Atenciones",
+     "hoy": "50 filas smoke",
+     "real": "Sistema de historias clínicas y admisión",
+     "listo": false
+    },
+    {
+     "nombre": "Historias clínicas",
+     "hoy": "50 filas smoke",
+     "real": "Sistema de historias clínicas",
+     "listo": false
+    },
+    {
+     "nombre": "Órdenes y consumos",
+     "hoy": "160 filas smoke",
+     "real": "Recetas, informe operatorio y hoja de consumo",
+     "listo": false
+    },
+    {
+     "nombre": "Medicamentos, estudios y materiales",
+     "hoy": "94 filas smoke",
+     "real": "Base de farmacia y logística",
+     "listo": false
+    },
+    {
+     "nombre": "Diagnósticos principales",
+     "hoy": "50 filas smoke",
+     "real": "Los 50 diagnósticos principales",
+     "listo": false
+    },
+    {
+     "nombre": "Reglas del manual médico",
+     "hoy": "20 filas smoke",
+     "real": "Manual médico",
+     "listo": false
+    }
+   ]
+  },
+  "calculadora": {
+   "cambio": "2026-12-22T21:16:17Z",
+   "falta": [
+    {
+     "nombre": "Catálogo de productos",
+     "hoy": "100 productos inventados",
+     "real": "Código, nombre, principio activo, presentación, categoría, unidad de medida",
+     "quien": "Farmacia y Sistemas",
+     "listo": false
+    },
+    {
+     "nombre": "Histórico de compras y precios",
+     "hoy": "Precios de lista inventados",
+     "real": "Fecha, código de producto, proveedor, cantidad, moneda, precio unitario, referencia de factura",
+     "quien": "Farmacia y Logística",
+     "listo": false
+    },
+    {
+     "nombre": "Proveedores",
+     "hoy": "Andes Médica, Suministros Sur y Nexo Salud",
+     "real": "Razón social, RUC, contacto, correo, teléfono, categorías que vende",
+     "quien": "Logística",
+     "listo": false
+    },
+    {
+     "nombre": "Porcentajes por aseguradora",
+     "hoy": "Andino +20 %, Valle +8 % y uno sin tarifa",
+     "real": "Aseguradora, categoría, porcentaje sobre el costo, descuento, impuesto, cobertura, vigente desde, vigente hasta, aprobación automática",
+     "quien": "Contabilidad y Gerencia",
+     "listo": false
+    },
+    {
+     "nombre": "Atenciones cerradas de ejemplo",
+     "hoy": "50 atenciones inventadas, AT-401 a AT-450",
+     "real": "Código de atención, aseguradora, código de material, cantidad solicitada, entregada, usada, devuelta, costo unitario, precio de venta unitario, total facturado por línea",
+     "quien": "Admisión, Materiales y Contabilidad",
+     "listo": false
+    },
+    {
+     "nombre": "Material quirúrgico y osteosíntesis",
+     "hoy": "Tornillos y placas de muestra",
+     "real": "Código, descripción, tipo, zona del cuerpo, medida, unidad o set, si se puede devolver, proveedor",
+     "quien": "Traumatología, Centro quirúrgico y proveedores",
+     "listo": false
+    },
+    {
+     "nombre": "Usuarios y responsables",
+     "hoy": "El selector «Ver como»",
+     "real": "Área, cargo, correo institucional, turno, qué aprueba",
+     "quien": "Gerencia",
+     "listo": false
+    },
+    {
+     "nombre": "Facturación",
+     "hoy": "Números simulados, SIM-",
+     "real": "Sistema que emite, serie, tipo de comprobante, impuesto aplicado, cómo se corrige uno emitido",
+     "quien": "Contabilidad",
+     "listo": false
+    }
+   ]
+  },
+  "jet-farm": {
+   "cambio": "2026-12-22T21:16:29Z",
+   "falta": [
+    {
+     "nombre": "Productos",
+     "hoy": "100 insumos del corte común, 8 medicamentos y el equipo de jeringa",
+     "real": "Exportación del sistema de Farmacia: código, principio activo, presentación y categoría. Quedaron en sacar los 100 más comprados.",
+     "listo": false
+    },
+    {
+     "nombre": "Proveedores",
+     "hoy": "3 proveedores nacionales y 1 del exterior",
+     "real": "Lista de proveedores actuales de la clínica, con país y contacto de ventas.",
+     "listo": false
+    },
+    {
+     "nombre": "Precios anteriores",
+     "hoy": "6 meses de ofertas por producto y proveedor",
+     "real": "Compras de la clínica con fecha, proveedor, cantidad y precio. Salen de los ingresos con factura.",
+     "listo": false
+    },
+    {
+     "nombre": "Pedidos de farmacia",
+     "hoy": "7 pedidos de Cusco y Valle",
+     "real": "Petitorios pendientes de cada farmacia. Después se registran aquí.",
+     "listo": false
+    },
+    {
+     "nombre": "Órdenes de compra",
+     "hoy": "5 órdenes en distintas etapas",
+     "real": "Solo las compras abiertas. Las nuevas nacen aquí al elegir una oferta.",
+     "listo": false
+    },
+    {
+     "nombre": "Ingresos al almacén",
+     "hoy": "4 ingresos, dos con lote",
+     "real": "Ingresos de las compras abiertas. Hoy Farmacia los anota con la factura o la guía.",
+     "listo": false
+    },
+    {
+     "nombre": "Facturas y pagos",
+     "hoy": "1 factura por pagar",
+     "real": "Facturas pendientes de Contabilidad.",
+     "listo": false
+    },
+    {
+     "nombre": "Trámites de importación",
+     "hoy": "Trámites de la jeringa electrónica",
+     "real": "Modelo exacto de la jeringa, que Gerencia quedó en pasar, y requisitos de DIGEMID y aduanas para ese modelo.",
+     "listo": false
+    }
+   ]
+  },
+  "ong": {
+   "cambio": "2026-12-22T21:15:41Z",
+   "falta": [
+    {
+     "nombre": "Cuenta para donaciones",
+     "hoy": "Vacía, no se muestra ninguna cuenta",
+     "real": "Titular, banco y CCI confirmados",
+     "listo": false
+    },
+    {
+     "nombre": "Contacto",
+     "hoy": "Vacío, el formulario no aparece",
+     "real": "Correo, teléfono, WhatsApp y dirección",
+     "listo": false
+    },
+    {
+     "nombre": "Datos legales",
+     "hoy": "Por confirmar",
+     "real": "Razón social, RUC, partida y representante",
+     "listo": false
+    },
+    {
+     "nombre": "Logo y fotos",
+     "hoy": "Logo provisional y fotos de licencia libre",
+     "real": "Logo final y fotos propias",
+     "quien": "Marketing",
+     "listo": false
+    },
+    {
+     "nombre": "Libro de Reclamaciones",
+     "hoy": "Se ve la hoja, pero todavía no recibe reclamos",
+     "real": "Responsable, canal de recepción y numeración",
+     "listo": false
+    },
+    {
+     "nombre": "Aparecer en Google",
+     "hoy": "Oculto mientras está en revisión",
+     "real": "Visto bueno para lanzarlo",
+     "listo": false
+    }
+   ]
+  },
+  "aviacion": {
+   "cambio": "2026-12-22T21:15:42Z",
+   "falta": [
+    {
+     "nombre": "WhatsApp",
+     "hoy": "Vacío",
+     "real": "Número que recibe las cotizaciones",
+     "listo": false
+    },
+    {
+     "nombre": "Correo",
+     "hoy": "Vacío",
+     "real": "Correo corporativo",
+     "listo": false
+    },
+    {
+     "nombre": "Teléfono",
+     "hoy": "Vacío",
+     "real": "Teléfono de atención",
+     "listo": false
+    },
+    {
+     "nombre": "Domicilio",
+     "hoy": "Vacío",
+     "real": "Como figura en la ficha RUC",
+     "listo": false
+    },
+    {
+     "nombre": "Libro de Reclamaciones",
+     "hoy": "Se ve la hoja, pero todavía no recibe reclamos",
+     "real": "Responsable, canal de recepción y numeración",
+     "listo": false
+    },
+    {
+     "nombre": "Aparecer en Google",
+     "hoy": "Oculto mientras está en revisión",
+     "real": "Visto bueno para lanzarlo",
+     "listo": false
+    }
+   ]
+  },
+  "drogueria": {
+   "cambio": "2026-12-22T21:24:37Z",
+   "falta": [
+    {
+     "nombre": "Productos",
+     "hoy": "12 productos de ejemplo",
+     "real": "Los 100 más comprados, con código y presentación",
+     "quien": "Farmacia y Logística",
+     "listo": false
+    },
+    {
+     "nombre": "Correo y WhatsApp",
+     "hoy": "Vacíos, no aparece el botón de envío",
+     "real": "Canales que reciben requerimientos y ofertas",
+     "quien": "Gerencia",
+     "listo": false
+    },
+    {
+     "nombre": "Domicilio fiscal",
+     "hoy": "Por confirmar",
+     "real": "Domicilio registrado",
+     "quien": "Gerencia",
+     "listo": false
+    },
+    {
+     "nombre": "Autorización sanitaria",
+     "hoy": "Por confirmar",
+     "real": "Número de autorización de DIGEMID",
+     "quien": "Dirección técnica",
+     "listo": false
+    },
+    {
+     "nombre": "Buenas Prácticas de Almacenamiento",
+     "hoy": "Por confirmar",
+     "real": "Número de certificado",
+     "quien": "Dirección técnica",
+     "listo": false
+    },
+    {
+     "nombre": "Razón social, RUC y objeto social",
+     "hoy": "Publicados sin cotejar, y falta el objeto social",
+     "real": "Estatuto de la empresa",
+     "quien": "Legal",
+     "listo": false
+    },
+    {
+     "nombre": "Logo y fotos",
+     "hoy": "Nombre en texto y fotos de licencia libre",
+     "real": "Logo final y fotos propias",
+     "quien": "Marketing",
+     "listo": false
+    },
+    {
+     "nombre": "Libro de Reclamaciones",
+     "hoy": "Se ve la hoja, pero todavía no recibe reclamos",
+     "real": "Responsable, canal de recepción y numeración",
+     "listo": false
+    },
+    {
+     "nombre": "Aparecer en Google",
+     "hoy": "Oculto mientras está en revisión",
+     "real": "Visto bueno para lanzarlo",
+     "listo": false
+    }
+   ]
+  }
+ }
+}
