@@ -2,7 +2,6 @@
   'use strict'
   const $ = id => document.getElementById(id)
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
-  const fecha = iso => new Date(iso).toLocaleDateString('es-PE', { day: 'numeric', month: 'long', timeZone: 'America/Lima' })
   const hora = iso => new Date(iso).toLocaleString('es-PE', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Lima' })
   const GRUPOS = [['sistemas', 'Sistemas internos'], ['sitios', 'Sitios web']]
   let fichas = [], avance = {}, al = null, envivo = false
@@ -16,8 +15,24 @@
     return `${n === 1 ? 'Falta' : 'Faltan'} ${n} ${cosa}`
   }
 
+  // El sitio real, a escala, encima de la imagen guardada. No recibe clics ni teclado: solo se mira.
+  const vivo = p => avance[p.id].vivo ? `<iframe data-src="${esc(p.url + (p.muestra || ''))}" title="" inert tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>` : ''
+  const ANCHO = 1440
+  const medir = new ResizeObserver(es => es.forEach(({ target, contentRect }) => target.style.setProperty('--escala', contentRect.width / ANCHO)))
+  const cargar = new IntersectionObserver(es => es.forEach(({ target: f, isIntersecting }) => {
+    if (!isIntersecting) return
+    cargar.unobserve(f)
+    // Se espera un momento para no mostrar el sitio a medio dibujar.
+    f.addEventListener('load', () => setTimeout(() => f.classList.add('visto'), 700), { once: true })
+    f.src = f.dataset.src
+  }), { rootMargin: '200px' })
+  function encenderVivos() {
+    medir.disconnect(); cargar.disconnect()
+    document.querySelectorAll('.mini iframe').forEach(f => { medir.observe(f.parentElement); cargar.observe(f) })
+  }
+
   const tarjeta = p => `<article class="tarjeta">
-    <a class="mini" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="/miniaturas/${p.id}.jpg" alt="" width="1440" height="900"></a>
+    <a class="mini" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="/miniaturas/${p.id}.jpg" alt="" width="1440" height="900">${vivo(p)}</a>
     <h3>${esc(p.nombre)}</h3><p>${esc(p.resumen)}</p>
     <ul class="estado"><li class="si">${esc(p.avance)}</li><li class="${faltan(p) ? 'no' : 'si'}">${frase(p)}</li></ul>
     <div class="acciones">${externo(p.url, `Entrar<span class="oculto"> a ${esc(p.nombre)}</span>`, 'boton')}<a class="enlace" href="#/proyecto/${p.id}">Ver avance<span class="oculto"> de ${esc(p.nombre)}</span></a></div>
@@ -53,8 +68,8 @@
     return `<a class="volver" href="#/">Proyectos</a>
     <div class="ficha"><div><h1>${esc(p.nombre)}</h1><p>${esc(p.resumen)}</p>
       <h2>Ya funciona</h2><ul class="estado">${p.funciona.map(x => `<li class="si">${esc(x)}</li>`).join('')}</ul>
-      <div class="acciones">${externo(p.url, 'Entrar', 'boton')}<span class="nota">Último cambio: ${fecha(avance[id].cambio)}</span></div></div>
-      <a class="mini" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="/miniaturas/${p.id}.jpg" alt="" width="1440" height="900"></a></div>
+      <div class="acciones">${externo(p.url, 'Entrar', 'boton')}<span class="nota">Último cambio: ${hora(avance[id].cambio)}</span></div></div>
+      <a class="mini" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="/miniaturas/${p.id}.jpg" alt="" width="1440" height="900">${vivo(p)}</a></div>
     <section><div class="cabeza"><h2>${frase(p)}</h2>${sistema ? externo(p.url + p.datos, 'Cargar los datos reales', 'enlace') : ''}</div>${tabla(p)}</section>`
   }
 
@@ -70,10 +85,11 @@
   function pintar(mover) {
     const [, vista, id] = location.hash.split('/')
     $('vista').innerHTML = vista === 'proyecto' ? vistaProyecto(id) : vista === 'datos' ? vistaDatos() : vistaProyectos()
+    encenderVivos()
     document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === (vista === 'datos' ? 'datos' : 'proyectos')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current') })
     const p = vista === 'proyecto' && fichas.find(x => x.id === id)
     document.title = `${p ? p.nombre : vista === 'datos' ? 'Datos' : 'Proyectos'} · CPS`
-    $('pie').textContent = `${envivo ? 'Avance leído de los repositorios' : 'Último avance guardado'}, ${hora(al)}`
+    $('pie').textContent = `${envivo ? 'Leído de los 6 proyectos' : 'Último avance guardado'}, ${hora(al)}`
     if (mover && anterior !== location.hash) { scrollTo(0, 0); $('vista').focus({ preventScroll: true }) }
     anterior = location.hash
   }
@@ -89,11 +105,11 @@
       const v = await fetch('/api/avance')
       if (!v.ok) return
       const nuevo = await v.json()
-      envivo = fichas.every(p => nuevo.proyectos[p.id])
+      envivo = fichas.every(p => nuevo.proyectos[p.id]?.falta)
       if (envivo) al = nuevo.al
-      Object.assign(avance, nuevo.proyectos)
+      for (const p of fichas) Object.assign(avance[p.id], nuevo.proyectos[p.id])
       pintar()
-    } catch { /* Sin conexión con GitHub queda el respaldo, y el pie lo dice. */ }
+    } catch { /* Sin conexión queda el respaldo, y el pie lo dice. */ }
   }
   iniciar().catch(() => { $('vista').innerHTML = '<div class="titulo"><h1>No se pudo cargar</h1><p>Revisa tu conexión y vuelve a abrir la página.</p></div>' })
 })()

@@ -8,7 +8,7 @@
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Referrer-Policy", "value": "no-referrer" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" }
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; frame-src https://cps-auditor.vercel.app https://cps-calculadora.vercel.app https://jet-farm-cps.vercel.app https://cps-ong.vercel.app https://cps-jet-farm-aviacion.vercel.app https://cps-jet-farm-drogueria.vercel.app; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" }
       ]
     }
   ]

@@ -22,10 +22,10 @@ function servir(raiz) {
 
 const navegador = await chromium.launch()
 await Promise.all(proyectos.map(async p => {
-  let url = p.url, servidor
+  let url = p.url + (p.muestra || ''), servidor
   if (carpeta) {
     servidor = await servir(resolve(carpeta, p.repo, p.grupo === 'sistemas' ? 'public' : '.'))
-    url = `http://localhost:${servidor.address().port}/${new URL(p.url).search}`
+    url = `http://localhost:${servidor.address().port}/${new URL(p.url).search}${(p.muestra || '').slice(1)}`
   }
   const pagina = await navegador.newPage({ viewport: { width: 1440, height: 900 }, locale: 'es-PE', reducedMotion: 'reduce' })
   await pagina.goto(url, { waitUntil: 'load' })

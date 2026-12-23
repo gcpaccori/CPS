@@ -8,15 +8,24 @@ Muestra los 6 proyectos en miniatura, da acceso a cada uno y dice qué le falta.
 - **Avance de un proyecto.** Qué ya funciona y qué falta, con lo que lo reemplaza.
 - **Datos.** Todo lo pendiente de los 6 proyectos, con su estado: smoke (inventado), generado (hecho por nosotros, por confirmar) o falta (vacío).
 
-## De dónde sale el avance
+## Qué se actualiza solo
 
-`api/avance.js` lee los archivos de cada repositorio en `main`. Al completar, por ejemplo, `contact-config.js` en la ONG, ese punto pasa a «Listo» sin tocar este proyecto. Si GitHub no responde, se muestra `public/respaldo.json`.
+Al abrir la página, `api/avance.js` lee los 6 proyectos. Un cambio publicado se ve en un minuto.
 
-Los datos reales de los tres sistemas nunca se suben a GitHub, así que no se detectan solos. Cuando la clínica entregue uno, escribe su nombre en `recibidos`, en `lib/proyectos.js`. Lo mismo para logo, fotos y Libro de Reclamaciones. La lista «Ya funciona» también se edita ahí.
+| Parte | De dónde sale |
+|---|---|
+| Miniatura | El sitio publicado, a escala, si permite mostrarse aquí (`frame-ancestors` en su `vercel.json`). Si no, la imagen de `public/miniaturas`. |
+| Datos de los sistemas | Los archivos que publica cada sistema (`datos.js`, `diccionario.js`). |
+| Datos de los sitios web | Su configuración en `main`. Al completar `contact-config.js` en la ONG, pasa a «Listo». |
+| Fecha del último cambio | `version.json` en los sistemas y GitHub en los sitios web. |
 
-La explicación de cada dato de los tres sistemas (categoría, qué es smoke, qué lo reemplaza y para qué sirve) está en `lib/datos.js`.
+Lo que no se puede leer se toma de `public/respaldo.json`.
 
-Los tres sistemas están en repositorios privados. Para leerlos en vivo, crea en GitHub un token de solo lectura de contenido y guárdalo en Vercel como `GITHUB_TOKEN`. Sin él, esos tres muestran el avance del respaldo.
+## Qué se edita a mano
+
+- El resumen y la lista «Ya funciona», en `lib/proyectos.js`.
+- La explicación de cada dato (categoría, qué lo reemplaza y para qué sirve), en `lib/datos.js`.
+- Los datos reales ya entregados: escribe su nombre en `recibidos`, en `lib/proyectos.js`. Lo mismo para logo, fotos y Libro de Reclamaciones.
 
 ## Acceso
 
@@ -26,8 +35,8 @@ Es pública y sin clave mientras se presenta la propuesta. Antes de conectar dat
 
 ```
 npm test              # pruebas, sin dependencias
-npm run respaldo      # actualiza las fichas y el avance guardado (necesita GITHUB_TOKEN)
-npm run miniaturas    # vuelve a sacar las miniaturas (necesita Playwright)
+npm run respaldo      # actualiza las fichas y el avance guardado
+npm run miniaturas    # vuelve a sacar las imágenes (necesita Playwright)
 ```
 
-Ejecuta `npm run respaldo` después de editar `lib/proyectos.js`.
+`respaldo` y `miniaturas` leen los 6 repositorios clonados junto a este, con `public/datos.js` ya generado. Ejecuta `npm run respaldo` después de editar `lib/`.
