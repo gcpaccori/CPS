@@ -1,9 +1,10 @@
 // Vuelve a sacar las miniaturas: `node miniaturas.js`. Necesita Playwright.
 // Con una carpeta (`node miniaturas.js ..`) usa los repositorios clonados ahí en vez de los sitios publicados.
 import { createServer } from 'node:http'
-import { readFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { extname, join, resolve } from 'node:path'
+import { sacar } from './lib/miniatura.js'
 import { proyectos } from './lib/proyectos.js'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
@@ -27,13 +28,7 @@ await Promise.all(proyectos.map(async p => {
     servidor = await servir(resolve(carpeta, p.repo, p.grupo === 'sistemas' ? 'public' : '.'))
     url = `http://localhost:${servidor.address().port}/${new URL(p.url).search}${(p.muestra || '').slice(1)}`
   }
-  const pagina = await navegador.newPage({ viewport: { width: 1440, height: 900 }, locale: 'es-PE', reducedMotion: 'reduce' })
-  await pagina.goto(url, { waitUntil: 'load' })
-  const cookies = pagina.locator('#cookie-reject')
-  if (await cookies.isVisible().catch(() => false)) await cookies.click()
-  await pagina.waitForTimeout(2000)
-  await pagina.screenshot({ path: `public/miniaturas/${p.id}.jpg`, type: 'jpeg', quality: 82 })
-  await pagina.close()
+  await writeFile(`public/miniaturas/${p.id}.jpg`, await sacar(navegador, url))
   servidor?.close()
 }))
 await navegador.close()

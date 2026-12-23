@@ -15,24 +15,22 @@
     return `${n === 1 ? 'Falta' : 'Faltan'} ${n} ${cosa}`
   }
 
-  // El sitio real, a escala, encima de la imagen guardada. No recibe clics ni teclado: solo se mira.
-  const vivo = p => avance[p.id].vivo ? `<iframe data-src="${esc(p.url + (p.muestra || ''))}" title="" inert tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>` : ''
-  const ANCHO = 1440
-  const medir = new ResizeObserver(es => es.forEach(({ target, contentRect }) => target.style.setProperty('--escala', contentRect.width / ANCHO)))
-  const cargar = new IntersectionObserver(es => es.forEach(({ target: f, isIntersecting }) => {
-    if (!isIntersecting) return
-    cargar.unobserve(f)
-    // Se espera un momento para no mostrar el sitio a medio dibujar.
-    f.addEventListener('load', () => setTimeout(() => f.classList.add('visto'), 700), { once: true })
-    f.src = f.dataset.src
-  }), { rootMargin: '200px' })
-  function encenderVivos() {
-    medir.disconnect(); cargar.disconnect()
-    document.querySelectorAll('.mini iframe').forEach(f => { medir.observe(f.parentElement); cargar.observe(f) })
+  // La imagen guardada se ve al instante. Encima solo se pone la del sitio publicado cuando ya cargó completa.
+  const actuales = new Map()
+  const imagen = p => `<img src="${esc(actuales.get(p.id) || `/miniaturas/${p.id}.jpg`)}" data-mini="${p.id}" alt="" width="1440" height="900">`
+  function renovarMiniaturas() {
+    for (const p of fichas) {
+      const nueva = new Image()
+      nueva.onload = () => {
+        actuales.set(p.id, nueva.src)
+        document.querySelectorAll(`[data-mini="${p.id}"]`).forEach(i => { i.src = nueva.src })
+      }
+      nueva.src = `/api/miniatura?id=${p.id}&v=${Date.parse(avance[p.id].cambio)}`
+    }
   }
 
   const tarjeta = p => `<article class="tarjeta">
-    <a class="mini" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="/miniaturas/${p.id}.jpg" alt="" width="1440" height="900">${vivo(p)}</a>
+    <a class="mini" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">${imagen(p)}</a>
     <h3>${esc(p.nombre)}</h3><p>${esc(p.resumen)}</p>
     <ul class="estado"><li class="si">${esc(p.avance)}</li><li class="${faltan(p) ? 'no' : 'si'}">${frase(p)}</li></ul>
     <div class="acciones">${externo(p.url, `Entrar<span class="oculto"> a ${esc(p.nombre)}</span>`, 'boton')}<a class="enlace" href="#/proyecto/${p.id}">Ver avance<span class="oculto"> de ${esc(p.nombre)}</span></a></div>
@@ -69,7 +67,7 @@
     <div class="ficha"><div><h1>${esc(p.nombre)}</h1><p>${esc(p.resumen)}</p>
       <h2>Ya funciona</h2><ul class="estado">${p.funciona.map(x => `<li class="si">${esc(x)}</li>`).join('')}</ul>
       <div class="acciones">${externo(p.url, 'Entrar', 'boton')}<span class="nota">Último cambio: ${hora(avance[id].cambio)}</span></div></div>
-      <a class="mini" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="/miniaturas/${p.id}.jpg" alt="" width="1440" height="900">${vivo(p)}</a></div>
+      <a class="mini" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">${imagen(p)}</a></div>
     <section><div class="cabeza"><h2>${frase(p)}</h2>${sistema ? externo(p.url + p.datos, 'Cargar los datos reales', 'enlace') : ''}</div>${tabla(p)}</section>`
   }
 
@@ -85,7 +83,6 @@
   function pintar(mover) {
     const [, vista, id] = location.hash.split('/')
     $('vista').innerHTML = vista === 'proyecto' ? vistaProyecto(id) : vista === 'datos' ? vistaDatos() : vistaProyectos()
-    encenderVivos()
     document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === (vista === 'datos' ? 'datos' : 'proyectos')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current') })
     const p = vista === 'proyecto' && fichas.find(x => x.id === id)
     document.title = `${p ? p.nombre : vista === 'datos' ? 'Datos' : 'Proyectos'} · CPS`
@@ -109,6 +106,7 @@
       if (envivo) al = nuevo.al
       for (const p of fichas) Object.assign(avance[p.id], nuevo.proyectos[p.id])
       pintar()
+      renovarMiniaturas()
     } catch { /* Sin conexión queda el respaldo, y el pie lo dice. */ }
   }
   iniciar().catch(() => { $('vista').innerHTML = '<div class="titulo"><h1>No se pudo cargar</h1><p>Revisa tu conexión y vuelve a abrir la página.</p></div>' })

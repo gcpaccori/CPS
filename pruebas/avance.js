@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { proyectos } from '../lib/proyectos.js'
 import { datos } from '../lib/datos.js'
-import { fichas, pendientes, permite } from '../lib/avance.js'
+import { fichas, pendientes } from '../lib/avance.js'
 
 const de = id => proyectos.find(p => p.id === id)
 const listo = (id, archivos, nombre) => pendientes(de(id), archivos).find(x => x.nombre === nombre).listo
@@ -52,14 +52,4 @@ test('completar un dato en su repositorio lo marca como listo', () => {
 test('si un archivo cambia de forma, falla en vez de inventar el avance', () => {
   assert.throws(() => pendientes(de('aviacion'), ['']))
   assert.throws(() => pendientes(de('auditor'), ['sin tabla']))
-})
-
-test('la miniatura en vivo respeta lo que permite cada sitio', () => {
-  const con = csp => permite(new Headers(csp && { 'content-security-policy': csp }), 'central.example')
-  assert.equal(con(), true)
-  assert.equal(con("default-src 'self'"), true)
-  assert.equal(con("default-src 'self'; frame-ancestors 'none'; base-uri 'none'"), false)
-  assert.equal(con('frame-ancestors https://central.example https://otra.example'), true)
-  assert.equal(con('frame-ancestors https://otra.example'), false)
-  assert.equal(permite(new Headers({ 'x-frame-options': 'DENY' }), 'central.example'), false)
 })

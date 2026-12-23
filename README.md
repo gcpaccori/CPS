@@ -14,7 +14,7 @@ Al abrir la página, `api/avance.js` lee los 6 proyectos. Un cambio publicado se
 
 | Parte | De dónde sale |
 |---|---|
-| Miniatura | El sitio publicado, a escala, si permite mostrarse aquí (`frame-ancestors` en su `vercel.json`). Si no, la imagen de `public/miniaturas`. |
+| Miniatura | Una imagen del sitio publicado que saca `api/miniatura.js`. Se renueva cuando el proyecto cambia. Mientras carga, o si falla, queda la de `public/miniaturas`. |
 | Datos de los sistemas | Los archivos que publica cada sistema (`datos.js`, `diccionario.js`). |
 | Datos de los sitios web | Su configuración en `main`. Al completar `contact-config.js` en la ONG, pasa a «Listo». |
 | Fecha del último cambio | `version.json` en los sistemas y GitHub en los sitios web. |

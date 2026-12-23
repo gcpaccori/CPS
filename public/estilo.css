@@ -33,9 +33,6 @@ section>h2{margin-bottom:16px}
 .tarjeta .mini{margin:0 -20px 18px;border-bottom:1px solid var(--linea);overflow:hidden}
 .mini{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#fff}
 .mini img{width:100%}
-/* El marco es más alto que la miniatura: el aviso de cookies, fijo abajo, queda fuera. */
-.mini iframe{position:absolute;left:0;top:0;width:1440px;height:1100px;border:0;background:#fff;transform-origin:0 0;transform:scale(var(--escala,.27));pointer-events:none;opacity:0;transition:opacity .3s}
-.mini iframe.visto{opacity:1}
 .mini:hover{filter:brightness(.97)}
 .tarjeta p{color:var(--suave);margin-top:4px}
 .estado{display:grid;gap:7px}

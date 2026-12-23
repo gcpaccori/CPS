@@ -6,5 +6,9 @@
     "respaldo": "node respaldo.js ..",
     "miniaturas": "node miniaturas.js ..",
     "test": "node --test pruebas/*.js"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "158.0.1",
+    "playwright-core": "1.66.1"
   }
 }
