@@ -70,6 +70,30 @@ section>h2{margin-bottom:16px}
 .guia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;margin:28px 0 0;padding:20px 0 0;border-top:1px solid var(--linea)}
 .guia dt{font-size:18px;display:flex;align-items:baseline;gap:6px}.guia dt b{font-weight:650}.guia dd{margin:4px 0 0;color:var(--suave)}
 
+.titulo .acciones{margin-top:22px}
+.vistas{display:flex;gap:24px;margin-top:28px;border-bottom:1px solid var(--linea)}
+.vistas a{min-height:44px;display:flex;align-items:center;text-decoration:none;color:var(--suave);border-bottom:3px solid transparent;margin-bottom:-1px}
+.vistas a:hover{color:var(--tinta)}.vistas a[aria-current]{color:var(--tinta);font-weight:600;border-color:var(--accion)}
+.vistas+section{margin-top:32px}
+.pedido+.pedido{border-top:1px solid var(--linea)}
+.pedido summary{display:grid;grid-template-columns:minmax(0,1fr) 190px 12px;gap:24px;align-items:center;padding:16px 20px;cursor:pointer;list-style:none}
+.pedido summary::-webkit-details-marker{display:none}
+.pedido summary::after{content:"";width:8px;height:8px;border:solid var(--suave);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.pedido[open] summary::after{transform:rotate(225deg)}
+.pedido summary:hover b{color:var(--accion-2);text-decoration:underline;text-underline-offset:3px}
+.pedido summary b{font-size:17px;font-weight:600}.pedido summary small{display:block;font-size:15px;margin-top:2px}
+.usan{font-size:14px;color:var(--suave)}
+.cuerpo{padding:4px 20px 24px}.cuerpo p{max-width:75ch}
+.cuerpo h4{margin:22px 0 8px;font-size:16px;font-weight:650}
+.entra{margin:0;display:grid;gap:10px}.entra div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 24px}
+.entra dt{font-weight:600}.entra dd{margin:0}.entra small{display:block}
+.desliza{overflow-x:auto}
+.desliza table{border-collapse:collapse;width:100%;font-size:15px}
+.desliza th,.desliza td{text-align:left;vertical-align:top;padding:9px 24px 9px 0;border-top:1px solid var(--linea);font-weight:400}
+.desliza thead th{border-top:0;color:var(--suave);font-size:14px;white-space:nowrap}
+.desliza td:nth-child(2){min-width:210px}.desliza small{display:block}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+
 @media(max-width:1020px){.rejilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.ficha{grid-template-columns:minmax(0,1fr);gap:28px}.ficha .mini{order:-1}}
 @media(max-width:940px){
 .enc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
@@ -79,6 +103,7 @@ section>h2{margin-bottom:16px}
 @media(max-width:660px){
 .cab{gap:12px;padding-inline:16px}.cab nav{margin-left:auto}.cab nav a{padding-inline:10px}.marca img{width:124px}
 main{padding:28px 16px 48px}.pie{padding-inline:16px}
+.pedido summary{grid-template-columns:minmax(0,1fr) 12px;gap:6px 16px;padding-inline:16px}.pedido summary::after{grid-column:2;grid-row:1/3}.usan{grid-row:2}.cuerpo{padding-inline:16px}.entra div{grid-template-columns:minmax(0,1fr)}
 .rejilla,.guia,.fila{grid-template-columns:minmax(0,1fr)}.fila{gap:8px;padding-inline:16px}.categoria{padding-inline:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

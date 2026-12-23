@@ -1,5 +1,5 @@
 {
- "al": "2026-12-23T15:55:48.686Z",
+ "al": "2026-12-23T17:26:31.392Z",
  "fichas": [
   {
    "id": "auditor",
@@ -94,9 +94,2032 @@
    ]
   }
  ],
+ "pedidos": [
+  {
+   "id": "productos",
+   "hoja": "Productos",
+   "area": "Farmacia y Logística",
+   "confirmado": true,
+   "nombre": "Lista de productos",
+   "pide": "Todo lo que compra y usa la clínica, con el código que ya tiene.",
+   "cubre": {
+    "auditor": [
+     "Medicamentos, estudios y materiales"
+    ],
+    "calculadora": [
+     "Catálogo de productos"
+    ],
+    "jet-farm": [
+     "Productos"
+    ],
+    "drogueria": [
+     "Productos"
+    ]
+   },
+   "entra": {
+    "auditor": "Pantalla Datos, «Productos y estudios»",
+    "calculadora": "Pantalla Datos, «Catálogo de productos»",
+    "jet-farm": "Pantalla Datos, «Productos»",
+    "drogueria": "Archivo datos/productos.csv, solo lo que se venderá"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "codigo",
+       "Código que ya usa la clínica. Es el mismo en todas las hojas",
+       {
+        "auditor": "codigo_prestacion",
+        "calculadora": "codigo",
+        "jet-farm": "codigo_origen",
+        "drogueria": "codigo"
+       },
+       true
+      ],
+      [
+       "nombre",
+       "Nombre del producto",
+       {
+        "auditor": "nombre",
+        "calculadora": "nombre",
+        "jet-farm": "descripcion",
+        "drogueria": "producto"
+       },
+       true
+      ],
+      [
+       "categoria",
+       "Medicamento, insumo, equipo, vacuna u otra",
+       {
+        "auditor": "tipo",
+        "calculadora": "categoria",
+        "jet-farm": "categoria",
+        "drogueria": "categoria"
+       },
+       true
+      ],
+      [
+       "principio_activo",
+       "Solo en medicamentos",
+       {
+        "calculadora": "principio_activo",
+        "jet-farm": "principio_activo",
+        "drogueria": "principio_activo"
+       }
+      ],
+      [
+       "concentracion",
+       "Concentración, talla o medida: 500 mg, talla M",
+       {
+        "drogueria": "concentracion_o_medida"
+       }
+      ],
+      [
+       "marca",
+       "Marca, o «Genérico»",
+       {
+        "jet-farm": "marca",
+        "drogueria": "tipo"
+       }
+      ],
+      [
+       "presentacion",
+       "Caja x 100, frasco 1000 ml",
+       {
+        "auditor": "presentacion",
+        "calculadora": "presentacion",
+        "jet-farm": "presentacion",
+        "drogueria": "presentacion"
+       },
+       true
+      ],
+      [
+       "unidad",
+       "Unidad en la que se compra: caja, frasco",
+       {
+        "calculadora": "unidad",
+        "jet-farm": "unidad"
+       },
+       true
+      ],
+      [
+       "contenido",
+       "Cuánto trae la presentación: 100",
+       {
+        "jet-farm": "contenido"
+       }
+      ],
+      [
+       "unidad_contenido",
+       "De qué: tableta, ml, ampolla",
+       {
+        "jet-farm": "unidad_contenido"
+       }
+      ],
+      [
+       "gasto_6_meses",
+       "Total comprado en soles. De aquí salen los 100 más comprados",
+       {
+        "jet-farm": "valor"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "compras",
+   "hoja": "Compras",
+   "area": "Farmacia y Logística",
+   "confirmado": true,
+   "nombre": "Compras de los últimos 12 meses",
+   "pide": "Una fila por producto comprado, como figura en la factura.",
+   "cubre": {
+    "calculadora": [
+     "Histórico de compras y precios"
+    ],
+    "jet-farm": [
+     "Precios anteriores"
+    ]
+   },
+   "entra": {
+    "calculadora": "Pantalla Datos, «Histórico de compras y precios»",
+    "jet-farm": "Pantalla Datos, «Precios anteriores»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "fecha",
+       "Fecha de la compra",
+       {
+        "calculadora": "fecha",
+        "jet-farm": "fecha"
+       },
+       true
+      ],
+      [
+       "codigo",
+       "El de la hoja Productos",
+       {
+        "calculadora": "codigo",
+        "jet-farm": "codigo_unico"
+       },
+       true
+      ],
+      [
+       "ruc_proveedor",
+       "El de la hoja Proveedores",
+       {
+        "calculadora": "proveedor",
+        "jet-farm": "proveedor_id"
+       },
+       true
+      ],
+      [
+       "cantidad",
+       "Cantidad comprada",
+       {
+        "calculadora": "cantidad",
+        "jet-farm": "cantidad"
+       },
+       true
+      ],
+      [
+       "unidad",
+       "Presentación comprada",
+       {
+        "jet-farm": "unidad"
+       },
+       true
+      ],
+      [
+       "moneda",
+       "PEN o USD",
+       {
+        "calculadora": "moneda",
+        "jet-farm": "moneda"
+       },
+       true
+      ],
+      [
+       "tipo_cambio",
+       "Solo si fue en dólares",
+       {
+        "jet-farm": "tipo_cambio"
+       }
+      ],
+      [
+       "precio_unitario",
+       "Por presentación y sin IGV",
+       {
+        "calculadora": "precio_unitario",
+        "jet-farm": "precio_unitario"
+       },
+       true
+      ],
+      [
+       "factura",
+       "Número de factura",
+       {
+        "calculadora": "factura"
+       }
+      ],
+      [
+       "fecha_prometida",
+       "Entrega pactada, si la tienen",
+       {
+        "jet-farm": "fecha_prometida"
+       }
+      ],
+      [
+       "fecha_recibida",
+       "Llegada real, si la tienen",
+       {
+        "jet-farm": "fecha_recibida"
+       }
+      ],
+      [
+       "conforme",
+       "«conforme» o el problema que hubo",
+       {
+        "jet-farm": "calidad_observada"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "proveedores",
+   "hoja": "Proveedores",
+   "area": "Farmacia y Logística",
+   "nombre": "Proveedores actuales",
+   "pide": "Los que ya venden a la clínica, también los de material quirúrgico y los del exterior.",
+   "cubre": {
+    "calculadora": [
+     "Proveedores"
+    ],
+    "jet-farm": [
+     "Proveedores"
+    ]
+   },
+   "entra": {
+    "calculadora": "Pantalla Datos, «Proveedores»",
+    "jet-farm": "Pantalla Datos, «Proveedores»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "razon_social",
+       "Como figura en sus facturas",
+       {
+        "calculadora": "proveedor",
+        "jet-farm": "nombre"
+       },
+       true
+      ],
+      [
+       "ruc",
+       "11 dígitos. En los del exterior, un código propio",
+       {
+        "calculadora": "ruc",
+        "jet-farm": "proveedor_id"
+       },
+       true
+      ],
+      [
+       "pais",
+       "País de origen",
+       {
+        "jet-farm": "pais"
+       },
+       true
+      ],
+      [
+       "contacto",
+       "Persona de ventas",
+       {
+        "calculadora": "contacto"
+       }
+      ],
+      [
+       "correo",
+       "Correo de ventas",
+       {
+        "calculadora": "correo",
+        "jet-farm": "contacto"
+       },
+       true
+      ],
+      [
+       "telefono",
+       "Teléfono de ventas",
+       {
+        "calculadora": "telefono"
+       }
+      ],
+      [
+       "categorias",
+       "Qué les vende",
+       {
+        "calculadora": "categorias"
+       }
+      ],
+      [
+       "dias_entrega",
+       "Cuántos días suele demorar",
+       {
+        "jet-farm": "dias_entrega"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "petitorios",
+   "hoja": "Pedidos de farmacia",
+   "area": "Farmacia y Logística",
+   "nombre": "Pedidos de farmacia por atender",
+   "pide": "Lo que cada farmacia pidió y todavía no recibe.",
+   "cubre": {
+    "jet-farm": [
+     "Pedidos de farmacia"
+    ]
+   },
+   "entra": {
+    "jet-farm": "Pantalla Datos, «Pedidos de farmacia»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "pedido",
+       "Número del pedido",
+       {
+        "jet-farm": "pedido"
+       },
+       true
+      ],
+      [
+       "fecha",
+       "Fecha del pedido",
+       {
+        "jet-farm": "fecha"
+       },
+       true
+      ],
+      [
+       "farmacia",
+       "La de la hoja Sedes",
+       {
+        "jet-farm": "origen"
+       },
+       true
+      ],
+      [
+       "codigo",
+       "El de la hoja Productos",
+       {
+        "jet-farm": "codigo_unico"
+       },
+       true
+      ],
+      [
+       "cantidad",
+       "Unidades pedidas",
+       {
+        "jet-farm": "cantidad"
+       },
+       true
+      ],
+      [
+       "orden",
+       "Orden de compra que ya lo cubre, si existe",
+       {
+        "jet-farm": "orden"
+       }
+      ],
+      [
+       "nota",
+       "Opcional",
+       {
+        "jet-farm": "nota"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ordenes",
+   "hoja": "Órdenes abiertas",
+   "area": "Farmacia y Logística",
+   "nombre": "Órdenes de compra abiertas",
+   "pide": "Solo las aprobadas que aún no terminan de llegar o de pagarse.",
+   "cubre": {
+    "jet-farm": [
+     "Órdenes de compra"
+    ]
+   },
+   "entra": {
+    "jet-farm": "Pantalla Datos, «Órdenes de compra»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "orden",
+       "Número de la orden",
+       {
+        "jet-farm": "orden"
+       },
+       true
+      ],
+      [
+       "fecha",
+       "Fecha de aprobación",
+       {
+        "jet-farm": "fecha"
+       },
+       true
+      ],
+      [
+       "codigo",
+       "El de la hoja Productos",
+       {
+        "jet-farm": "codigo_unico"
+       },
+       true
+      ],
+      [
+       "ruc_proveedor",
+       "El de la hoja Proveedores",
+       {
+        "jet-farm": "proveedor_id"
+       },
+       true
+      ],
+      [
+       "tipo",
+       "nacional o importacion",
+       {
+        "jet-farm": "tipo"
+       }
+      ],
+      [
+       "cantidad",
+       "Unidades",
+       {
+        "jet-farm": "cantidad"
+       },
+       true
+      ],
+      [
+       "moneda",
+       "PEN o USD",
+       {
+        "jet-farm": "moneda"
+       },
+       true
+      ],
+      [
+       "tipo_cambio",
+       "Solo si es en dólares",
+       {
+        "jet-farm": "tipo_cambio"
+       }
+      ],
+      [
+       "precio_unitario",
+       "Sin IGV",
+       {
+        "jet-farm": "precio_unitario"
+       },
+       true
+      ],
+      [
+       "fecha_comprometida",
+       "Entrega pactada",
+       {
+        "jet-farm": "fecha_comprometida"
+       },
+       true
+      ],
+      [
+       "mora_diaria_pct",
+       "Mora por día de atraso, si hay contrato",
+       {
+        "jet-farm": "mora_diaria_pct"
+       }
+      ],
+      [
+       "mora_tope_pct",
+       "Mora máxima, según contrato",
+       {
+        "jet-farm": "mora_tope_pct"
+       }
+      ],
+      [
+       "mora_gracia_dias",
+       "Días de atraso sin mora",
+       {
+        "jet-farm": "mora_gracia_dias"
+       }
+      ],
+      [
+       "contrato",
+       "Referencia del contrato",
+       {
+        "jet-farm": "contrato"
+       }
+      ],
+      [
+       "firmante",
+       "Quién la aprobó",
+       {
+        "jet-farm": "firmante"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingresos",
+   "hoja": "Ingresos",
+   "area": "Farmacia y Logística",
+   "confirmado": true,
+   "nombre": "Lo que ya llegó de esas órdenes",
+   "pide": "Solo los ingresos de las órdenes abiertas.",
+   "cubre": {
+    "jet-farm": [
+     "Ingresos al almacén"
+    ]
+   },
+   "entra": {
+    "jet-farm": "Pantalla Datos, «Ingresos al almacén»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "orden",
+       "La de la hoja Órdenes abiertas",
+       {
+        "jet-farm": "orden"
+       },
+       true
+      ],
+      [
+       "fecha",
+       "Fecha de llegada",
+       {
+        "jet-farm": "fecha"
+       },
+       true
+      ],
+      [
+       "cantidad",
+       "Unidades recibidas",
+       {
+        "jet-farm": "cantidad"
+       },
+       true
+      ],
+      [
+       "rechazadas",
+       "Unidades no conformes",
+       {
+        "jet-farm": "rechazadas"
+       }
+      ],
+      [
+       "guia",
+       "Guía o factura de ingreso",
+       {
+        "jet-farm": "guia"
+       },
+       true
+      ],
+      [
+       "lote",
+       "Obligatorio en medicamentos",
+       {
+        "jet-farm": "lote"
+       }
+      ],
+      [
+       "vencimiento",
+       "Vencimiento del lote",
+       {
+        "jet-farm": "vencimiento"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "atenciones",
+   "hoja": "Atenciones",
+   "area": "Sistemas, con Admisión",
+   "nombre": "Atenciones ya cerradas y cobradas",
+   "pide": "50 atenciones, las mismas para el Auditor y la Calculadora. Sin nombre, documento ni teléfono del paciente.",
+   "cubre": {
+    "auditor": [
+     "Atenciones",
+     "Historias clínicas",
+     "Órdenes y consumos"
+    ],
+    "calculadora": [
+     "Atenciones cerradas de ejemplo"
+    ]
+   },
+   "entra": {
+    "auditor": "Pantalla Datos, «Atenciones», «Historias clínicas» y «Órdenes y consumos»",
+    "calculadora": "Pantalla Datos, «Atenciones cerradas de ejemplo»"
+   },
+   "tablas": [
+    {
+     "nombre": "Una fila por atención",
+     "campos": [
+      [
+       "atencion",
+       "Un código que no identifique al paciente",
+       {
+        "auditor": "codigo_atencion",
+        "calculadora": "atencion"
+       },
+       true
+      ],
+      [
+       "sede",
+       "La de la hoja Sedes",
+       {
+        "auditor": "sede"
+       }
+      ],
+      [
+       "servicio",
+       "Traumatología, emergencia",
+       {
+        "auditor": "servicio"
+       }
+      ],
+      [
+       "aseguradora",
+       "La de la hoja Convenios",
+       {
+        "auditor": "cobertura",
+        "calculadora": "aseguradora"
+       },
+       true
+      ],
+      [
+       "codigo_diagnostico",
+       "CIE-10 principal",
+       {
+        "auditor": "codigo_diagnostico"
+       },
+       true
+      ],
+      [
+       "anamnesis",
+       "Lo que el médico escribió, sin datos personales",
+       {
+        "auditor": "anamnesis"
+       },
+       true
+      ],
+      [
+       "antecedentes",
+       "Antecedentes registrados",
+       {
+        "auditor": "antecedentes"
+       }
+      ],
+      [
+       "alergias",
+       "Alergias registradas, o «no refiere»",
+       {
+        "auditor": "alergias"
+       }
+      ]
+     ]
+    },
+    {
+     "nombre": "Una fila por cada orden o material",
+     "hoja": "Órdenes y consumo",
+     "campos": [
+      [
+       "atencion",
+       "El mismo código de la hoja anterior",
+       {
+        "auditor": "codigo_atencion",
+        "calculadora": "atencion"
+       },
+       true
+      ],
+      [
+       "linea",
+       "1, 2, 3 dentro de la atención",
+       {
+        "auditor": "linea"
+       },
+       true
+      ],
+      [
+       "codigo",
+       "El de Productos, Material quirúrgico o Estudios",
+       {
+        "auditor": "codigo_prestacion",
+        "calculadora": "codigo"
+       },
+       true
+      ],
+      [
+       "motivo",
+       "Para qué se indicó",
+       {
+        "auditor": "motivo"
+       }
+      ],
+      [
+       "dosis",
+       "Dosis e indicación, en medicamentos",
+       {
+        "auditor": "dosis"
+       }
+      ],
+      [
+       "procedimiento",
+       "Cirugía en la que se usó el material",
+       {
+        "auditor": "procedimiento"
+       }
+      ],
+      [
+       "zona",
+       "Zona intervenida",
+       {
+        "auditor": "zona"
+       }
+      ],
+      [
+       "cantidad_informe",
+       "Unidades según el informe operatorio",
+       {
+        "auditor": "cantidad_informe"
+       }
+      ],
+      [
+       "solicitado",
+       "Unidades pedidas",
+       {
+        "calculadora": "solicitado"
+       }
+      ],
+      [
+       "entregado",
+       "Unidades entregadas",
+       {
+        "calculadora": "entregado"
+       }
+      ],
+      [
+       "usado",
+       "Unidades según la hoja de consumo",
+       {
+        "auditor": "cantidad_hoja_consumo",
+        "calculadora": "usado"
+       },
+       true
+      ],
+      [
+       "devuelto",
+       "Unidades devueltas",
+       {
+        "calculadora": "devuelto"
+       }
+      ],
+      [
+       "costo_unitario",
+       "Lo que costó a la clínica",
+       {
+        "calculadora": "costo_unitario"
+       },
+       true
+      ],
+      [
+       "precio_venta_unitario",
+       "Lo que se cobró por unidad",
+       {
+        "calculadora": "precio_venta_unitario"
+       }
+      ],
+      [
+       "total_facturado",
+       "Total cobrado por la línea",
+       {
+        "calculadora": "total_facturado"
+       },
+       true
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diagnosticos",
+   "hoja": "Diagnósticos",
+   "area": "Sistemas, con Admisión",
+   "nombre": "Los 50 diagnósticos más frecuentes",
+   "pide": "Contados en los últimos 6 meses.",
+   "cubre": {
+    "auditor": [
+     "Diagnósticos principales"
+    ]
+   },
+   "entra": {
+    "auditor": "Pantalla Datos, «Diagnósticos principales»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "codigo",
+       "Código CIE-10",
+       {
+        "auditor": "codigo"
+       },
+       true
+      ],
+      [
+       "descripcion",
+       "Nombre del diagnóstico",
+       {
+        "auditor": "descripcion"
+       },
+       true
+      ],
+      [
+       "puesto",
+       "Del 1 al 50",
+       {
+        "auditor": "orden_frecuencia"
+       }
+      ],
+      [
+       "atenciones",
+       "Cuántas atenciones hubo",
+       {
+        "auditor": "frecuencia"
+       }
+      ],
+      [
+       "periodo",
+       "Meses que se contaron",
+       {
+        "auditor": "periodo"
+       }
+      ],
+      [
+       "especialidad",
+       "La que más lo usa",
+       {
+        "auditor": "especialidad"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "manual",
+   "hoja": "Reglas médicas",
+   "area": "Auditoría médica",
+   "nombre": "Manual médico",
+   "pide": "El manual vigente. Con él se llenan las reglas, empezando por los 50 diagnósticos más frecuentes.",
+   "cubre": {
+    "auditor": [
+     "Reglas del manual médico"
+    ]
+   },
+   "entra": {
+    "auditor": "Pantalla Reglas"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "codigo_diagnostico",
+       "A qué diagnóstico aplica, o * para todos",
+       {
+        "auditor": "codigo_diagnostico"
+       },
+       true
+      ],
+      [
+       "prestacion",
+       "Medicamento, estudio o material",
+       {
+        "auditor": "prestacion"
+       },
+       true
+      ],
+      [
+       "aseguradora",
+       "Seguro al que aplica, o * para todos",
+       {
+        "auditor": "cobertura"
+       },
+       true
+      ],
+      [
+       "debe_constar",
+       "Lo que la historia tiene que decir",
+       {
+        "auditor": "evidencias"
+       },
+       true
+      ],
+      [
+       "todas_o_alguna",
+       "Si se exige todo o basta uno",
+       {
+        "auditor": "condicion_todas_o_alguna"
+       },
+       true
+      ],
+      [
+       "mensaje",
+       "Aviso que verá el médico",
+       {
+        "auditor": "mensaje"
+       }
+      ],
+      [
+       "seccion",
+       "Página o sección del manual",
+       {
+        "auditor": "seccion"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quirurgico",
+   "hoja": "Material quirúrgico",
+   "area": "Traumatología y Centro quirúrgico",
+   "nombre": "Material quirúrgico y osteosíntesis",
+   "pide": "Placas, tornillos, clavos y sets. Va aparte porque Farmacia no maneja esta lista.",
+   "cubre": {
+    "auditor": [
+     "Medicamentos, estudios y materiales"
+    ],
+    "calculadora": [
+     "Material quirúrgico y osteosíntesis"
+    ],
+    "jet-farm": [
+     "Productos"
+    ]
+   },
+   "entra": {
+    "auditor": "Pantalla Datos, «Productos y estudios»",
+    "calculadora": "Pantalla Datos, «Material quirúrgico y osteosíntesis»",
+    "jet-farm": "Pantalla Datos, «Productos»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "codigo",
+       "Código que ya usan, distinto de los de Productos",
+       {
+        "auditor": "codigo_prestacion",
+        "calculadora": "codigo",
+        "jet-farm": "codigo_origen"
+       },
+       true
+      ],
+      [
+       "descripcion",
+       "Tornillo cortical 3,5 mm",
+       {
+        "auditor": "nombre",
+        "calculadora": "descripcion",
+        "jet-farm": "descripcion"
+       },
+       true
+      ],
+      [
+       "tipo",
+       "Tornillo, placa, clavo o set",
+       {
+        "calculadora": "tipo"
+       }
+      ],
+      [
+       "zona",
+       "Zona del cuerpo",
+       {
+        "calculadora": "zona"
+       }
+      ],
+      [
+       "medida",
+       "Medida",
+       {
+        "calculadora": "medida"
+       }
+      ],
+      [
+       "unidad",
+       "Unidad o set",
+       {
+        "auditor": "presentacion",
+        "calculadora": "unidad",
+        "jet-farm": "unidad"
+       },
+       true
+      ],
+      [
+       "retornable",
+       "Si lo que sobra se puede devolver: sí o no",
+       {
+        "calculadora": "retornable"
+       },
+       true
+      ],
+      [
+       "ruc_proveedor",
+       "El de la hoja Proveedores",
+       {
+        "calculadora": "proveedor"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "estudios",
+   "hoja": "Estudios",
+   "area": "Laboratorio e Imágenes",
+   "nombre": "Estudios y procedimientos",
+   "pide": "Análisis, imágenes, procedimientos e interconsultas que un médico puede pedir.",
+   "cubre": {
+    "auditor": [
+     "Medicamentos, estudios y materiales"
+    ]
+   },
+   "entra": {
+    "auditor": "Pantalla Datos, «Productos y estudios»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "codigo",
+       "Código que ya usan",
+       {
+        "auditor": "codigo_prestacion"
+       },
+       true
+      ],
+      [
+       "nombre",
+       "Radiografía de muñeca, hemograma",
+       {
+        "auditor": "nombre"
+       },
+       true
+      ],
+      [
+       "tipo",
+       "Imagen, Laboratorio, Procedimiento o Interconsulta",
+       {
+        "auditor": "tipo"
+       },
+       true
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "permisos",
+   "hoja": "Permisos sanitarios",
+   "area": "Dirección técnica de la droguería",
+   "nombre": "Permisos sanitarios de la droguería",
+   "pide": "Los números que se publican en su web.",
+   "cubre": {
+    "drogueria": [
+     "Autorización sanitaria",
+     "Buenas Prácticas de Almacenamiento"
+    ]
+   },
+   "entra": {
+    "drogueria": "Archivo contacto-config.js"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "autorizacion",
+       "Número de la autorización de DIGEMID",
+       {
+        "drogueria": "autorizacion"
+       },
+       true
+      ],
+      [
+       "bpa",
+       "Número del certificado de almacenamiento",
+       {
+        "drogueria": "bpa"
+       },
+       true
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "convenios",
+   "hoja": "Convenios",
+   "area": "Contabilidad y Gerencia",
+   "confirmado": true,
+   "nombre": "Seguros y convenios",
+   "pide": "Todas las aseguradoras, también SOAT y particular, con el porcentaje que se suma al costo.",
+   "cubre": {
+    "auditor": [
+     "Seguros"
+    ],
+    "calculadora": [
+     "Porcentajes por aseguradora"
+    ]
+   },
+   "entra": {
+    "auditor": "Sale de la tabla «Atenciones»: el nombre debe ser igual al de esta hoja",
+    "calculadora": "Pantalla Datos, «Porcentajes por aseguradora»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "aseguradora",
+       "El mismo nombre en todas las hojas",
+       {
+        "auditor": "cobertura",
+        "calculadora": "aseguradora"
+       },
+       true
+      ],
+      [
+       "categoria",
+       "Categoría de producto, o «Todas»",
+       {
+        "calculadora": "categoria"
+       }
+      ],
+      [
+       "porcentaje_sobre_costo",
+       "Cuánto se suma al costo",
+       {
+        "calculadora": "porcentaje_sobre_costo"
+       },
+       true
+      ],
+      [
+       "descuento",
+       "En porcentaje",
+       {
+        "calculadora": "descuento"
+       }
+      ],
+      [
+       "impuesto",
+       "En porcentaje",
+       {
+        "calculadora": "impuesto"
+       }
+      ],
+      [
+       "cobertura",
+       "Porcentaje que paga el seguro",
+       {
+        "calculadora": "cobertura"
+       }
+      ],
+      [
+       "desde",
+       "Vigente desde",
+       {
+        "calculadora": "desde"
+       }
+      ],
+      [
+       "hasta",
+       "Vigente hasta",
+       {
+        "calculadora": "hasta"
+       }
+      ],
+      [
+       "aprobacion_automatica",
+       "Si el precio puede salir sin que nadie lo revise",
+       {
+        "calculadora": "aprobacion_automatica"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pagos",
+   "hoja": "Facturas por pagar",
+   "area": "Contabilidad y Gerencia",
+   "nombre": "Facturas de proveedores por pagar",
+   "pide": "Solo las de las órdenes abiertas.",
+   "cubre": {
+    "jet-farm": [
+     "Facturas y pagos"
+    ]
+   },
+   "entra": {
+    "jet-farm": "Pantalla Datos, «Facturas y pagos»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "factura",
+       "Número",
+       {
+        "jet-farm": "factura"
+       },
+       true
+      ],
+      [
+       "orden",
+       "La de la hoja Órdenes abiertas",
+       {
+        "jet-farm": "orden"
+       },
+       true
+      ],
+      [
+       "fecha",
+       "Emisión",
+       {
+        "jet-farm": "fecha"
+       },
+       true
+      ],
+      [
+       "vencimiento",
+       "Fecha límite de pago",
+       {
+        "jet-farm": "vencimiento"
+       },
+       true
+      ],
+      [
+       "moneda",
+       "PEN o USD",
+       {
+        "jet-farm": "moneda"
+       }
+      ],
+      [
+       "importe",
+       "Sin IGV",
+       {
+        "jet-farm": "importe"
+       },
+       true
+      ],
+      [
+       "igv",
+       "Importe del IGV",
+       {
+        "jet-farm": "igv"
+       }
+      ],
+      [
+       "pagado",
+       "Lo pagado hasta hoy",
+       {
+        "jet-farm": "pagado"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "facturacion",
+   "hoja": "Facturación",
+   "area": "Contabilidad y Gerencia",
+   "nombre": "Cómo factura la clínica",
+   "pide": "El sistema con el que emiten y cómo corrigen un comprobante ya emitido.",
+   "cubre": {
+    "calculadora": [
+     "Facturación"
+    ]
+   },
+   "entra": {
+    "calculadora": "Se configura al conectar el sistema de facturación"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "sistema",
+       "Sistema que emite",
+       {
+        "calculadora": "sistema"
+       },
+       true
+      ],
+      [
+       "serie",
+       "Series en uso",
+       {
+        "calculadora": "serie"
+       },
+       true
+      ],
+      [
+       "tipo",
+       "Factura o boleta",
+       {
+        "calculadora": "tipo"
+       },
+       true
+      ],
+      [
+       "impuesto",
+       "Impuesto que se aplica",
+       {
+        "calculadora": "impuesto"
+       }
+      ],
+      [
+       "ajuste",
+       "Cómo se corrige uno ya emitido",
+       {
+        "calculadora": "ajuste"
+       },
+       true
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cuenta",
+   "hoja": "Cuenta de la ONG",
+   "area": "Contabilidad y Gerencia",
+   "nombre": "Cuenta para donaciones",
+   "pide": "La cuenta a nombre de la ONG, confirmada por el banco. Estos datos sí se publican.",
+   "cubre": {
+    "ong": [
+     "Cuenta para donaciones"
+    ]
+   },
+   "entra": {
+    "ong": "Archivo donation-config.js"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "titular",
+       "Titular de la cuenta",
+       {
+        "ong": "beneficiary"
+       },
+       true
+      ],
+      [
+       "banco",
+       "Banco",
+       {
+        "ong": "bank"
+       },
+       true
+      ],
+      [
+       "moneda",
+       "PEN o USD",
+       {
+        "ong": "currency"
+       },
+       true
+      ],
+      [
+       "cci",
+       "20 dígitos",
+       {
+        "ong": "cci"
+       },
+       true
+      ],
+      [
+       "swift",
+       "Para recibir del extranjero",
+       {
+        "ong": "swift"
+       }
+      ],
+      [
+       "cuenta",
+       "Número de cuenta para el extranjero",
+       {
+        "ong": "account"
+       }
+      ],
+      [
+       "direccion_banco",
+       "Dirección del banco",
+       {
+        "ong": "bankAddress"
+       }
+      ],
+      [
+       "pago_con_tarjeta",
+       "Página de pago, si la contratan",
+       {
+        "ong": "cardUrl"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sedes",
+   "hoja": "Sedes",
+   "area": "Gerencia",
+   "nombre": "Sedes, farmacias y servicios",
+   "pide": "Los nombres oficiales, para que los tres sistemas digan lo mismo.",
+   "cubre": {
+    "auditor": [
+     "Sedes y servicios"
+    ],
+    "calculadora": [
+     "Sedes y servicios"
+    ],
+    "jet-farm": [
+     "Farmacias"
+    ]
+   },
+   "entra": {
+    "auditor": "Sale de la tabla «Atenciones»",
+    "calculadora": "Se configura al implementar",
+    "jet-farm": "Sale de la tabla «Pedidos de farmacia»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "sede",
+       "Nombre oficial",
+       {
+        "auditor": "sede",
+        "calculadora": "sede"
+       },
+       true
+      ],
+      [
+       "farmacia",
+       "Farmacia o almacén que tiene, si tiene",
+       {
+        "jet-farm": "origen"
+       }
+      ],
+      [
+       "servicios",
+       "Servicios que atiende",
+       {
+        "auditor": "servicio",
+        "calculadora": "servicio"
+       },
+       true
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "personas",
+   "hoja": "Personas",
+   "area": "Gerencia",
+   "nombre": "Quién usará cada sistema",
+   "pide": "Una fila por persona, médicos incluidos, y qué puede aprobar cada una.",
+   "cubre": {
+    "auditor": [
+     "Médicos"
+    ],
+    "calculadora": [
+     "Usuarios y responsables"
+    ],
+    "jet-farm": [
+     "Quién aprueba las compras"
+    ]
+   },
+   "entra": {
+    "auditor": "Se crean los accesos al implementar",
+    "calculadora": "Se crean los accesos al implementar",
+    "jet-farm": "Se crean los accesos al implementar"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "nombre",
+       "Nombres y apellidos",
+       {
+        "auditor": "profesional",
+        "calculadora": "medico",
+        "jet-farm": "firmante"
+       },
+       true
+      ],
+      [
+       "area",
+       "Área",
+       {
+        "calculadora": "area"
+       },
+       true
+      ],
+      [
+       "cargo",
+       "Cargo",
+       {
+        "calculadora": "cargo"
+       },
+       true
+      ],
+      [
+       "sede",
+       "La de la hoja Sedes",
+       {},
+       true
+      ],
+      [
+       "turno",
+       "Día, noche o ambos",
+       {
+        "calculadora": "turno"
+       }
+      ],
+      [
+       "correo_institucional",
+       "Con él entrará al sistema",
+       {
+        "calculadora": "correo_institucional"
+       },
+       true
+      ],
+      [
+       "aprueba",
+       "Precios, compras, reglas o nada",
+       {
+        "calculadora": "aprueba"
+       }
+      ],
+      [
+       "cmp",
+       "Solo médicos",
+       {
+        "calculadora": "cmp"
+       }
+      ],
+      [
+       "especialidad",
+       "Solo médicos",
+       {
+        "calculadora": "especialidad"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "importacion",
+   "hoja": "Importación",
+   "area": "Gerencia",
+   "confirmado": true,
+   "nombre": "La jeringa electrónica que se importará",
+   "pide": "El modelo exacto. Con él se consultan los permisos de DIGEMID y aduanas.",
+   "cubre": {
+    "jet-farm": [
+     "Trámites de importación"
+    ]
+   },
+   "entra": {
+    "jet-farm": "Pantalla Datos, «Trámites de importación»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "orden",
+       "La de la hoja Órdenes abiertas, si ya existe",
+       {
+        "jet-farm": "orden"
+       }
+      ],
+      [
+       "producto",
+       "Nombre del equipo",
+       {
+        "jet-farm": "item"
+       },
+       true
+      ],
+      [
+       "modelo",
+       "Modelo exacto",
+       {
+        "jet-farm": "modelo"
+       },
+       true
+      ],
+      [
+       "fabricante",
+       "Fabricante o vendedor",
+       {
+        "jet-farm": "proveedor"
+       },
+       true
+      ],
+      [
+       "pais",
+       "País de origen",
+       {
+        "jet-farm": "pais"
+       },
+       true
+      ],
+      [
+       "cantidad",
+       "Unidades",
+       {
+        "jet-farm": "cantidad"
+       }
+      ],
+      [
+       "moneda",
+       "PEN o USD",
+       {
+        "jet-farm": "moneda"
+       }
+      ],
+      [
+       "precio_unitario",
+       "Precio de compra",
+       {
+        "jet-farm": "precio_unitario"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contacto",
+   "hoja": "Contacto de las webs",
+   "area": "Gerencia",
+   "nombre": "Correo, WhatsApp y teléfono de cada web",
+   "pide": "Una fila por web: ONG, Aviación y Droguería. Se publican.",
+   "cubre": {
+    "ong": [
+     "Contacto"
+    ],
+    "aviacion": [
+     "WhatsApp",
+     "Correo",
+     "Teléfono"
+    ],
+    "drogueria": [
+     "Correo y WhatsApp"
+    ]
+   },
+   "entra": {
+    "ong": "Archivo contact-config.js",
+    "aviacion": "Archivo fuente/config.cjs",
+    "drogueria": "Archivo contacto-config.js"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "web",
+       "ONG, Aviación o Droguería",
+       {},
+       true
+      ],
+      [
+       "correo",
+       "Correo de la empresa, no personal",
+       {
+        "ong": "email",
+        "aviacion": "correo",
+        "drogueria": "correo"
+       },
+       true
+      ],
+      [
+       "whatsapp",
+       "Con código de país",
+       {
+        "ong": "whatsapp",
+        "aviacion": "whatsapp",
+        "drogueria": "whatsapp"
+       },
+       true
+      ],
+      [
+       "telefono",
+       "Número de atención",
+       {
+        "ong": "phone",
+        "aviacion": "telefono"
+       }
+      ],
+      [
+       "direccion",
+       "Dónde atienden",
+       {
+        "ong": "address"
+       }
+      ],
+      [
+       "horario",
+       "Horario de atención",
+       {
+        "ong": "hours"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lanzamiento",
+   "hoja": "Lanzamiento",
+   "area": "Gerencia",
+   "nombre": "Visto bueno para lanzar cada web",
+   "pide": "Una fila por web, cuando lo demás esté completo.",
+   "cubre": {
+    "ong": [
+     "Aparecer en Google"
+    ],
+    "aviacion": [
+     "Aparecer en Google"
+    ],
+    "drogueria": [
+     "Aparecer en Google"
+    ]
+   },
+   "entra": {
+    "ong": "Se quita noindex de sus páginas",
+    "aviacion": "publicado en fuente/config.cjs",
+    "drogueria": "Se quita noindex en tools/build.mjs"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "web",
+       "ONG, Aviación o Droguería",
+       {},
+       true
+      ],
+      [
+       "aprobada",
+       "sí o no",
+       {},
+       true
+      ],
+      [
+       "dominio",
+       "La dirección definitiva",
+       {
+        "aviacion": "sitio"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "empresas",
+   "hoja": "Empresas",
+   "area": "Legal",
+   "nombre": "Ficha RUC y estatuto",
+   "pide": "Solo dos empresas: la ONG y Jet Farm. Aviación y Droguería usan el mismo RUC, así que basta una vez.",
+   "cubre": {
+    "ong": [
+     "Datos legales"
+    ],
+    "aviacion": [
+     "Domicilio"
+    ],
+    "drogueria": [
+     "Domicilio fiscal",
+     "Razón social, RUC y objeto social"
+    ]
+   },
+   "entra": {
+    "ong": "Archivo legal-config.js",
+    "aviacion": "Archivo fuente/config.cjs",
+    "drogueria": "contacto-config.js y tools/build.mjs"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "razon_social",
+       "Como figura en la ficha RUC",
+       {
+        "ong": "legalName",
+        "aviacion": "razón social",
+        "drogueria": "razón social"
+       },
+       true
+      ],
+      [
+       "ruc",
+       "11 dígitos",
+       {
+        "ong": "ruc",
+        "aviacion": "RUC",
+        "drogueria": "RUC"
+       },
+       true
+      ],
+      [
+       "domicilio_fiscal",
+       "Como figura en la ficha RUC",
+       {
+        "ong": "address",
+        "aviacion": "domicilio",
+        "drogueria": "domicilio"
+       },
+       true
+      ],
+      [
+       "partida",
+       "Partida registral",
+       {
+        "ong": "registry"
+       },
+       true
+      ],
+      [
+       "representante",
+       "Representante legal",
+       {
+        "ong": "representative"
+       },
+       true
+      ],
+      [
+       "objeto_social",
+       "Según el estatuto",
+       {
+        "drogueria": "objeto social"
+       },
+       true
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "libro",
+   "hoja": "Libro de Reclamaciones",
+   "area": "Legal",
+   "nombre": "Libro de Reclamaciones",
+   "pide": "Una fila por empresa.",
+   "cubre": {
+    "ong": [
+     "Libro de Reclamaciones"
+    ],
+    "aviacion": [
+     "Libro de Reclamaciones"
+    ],
+    "drogueria": [
+     "Libro de Reclamaciones"
+    ]
+   },
+   "entra": {
+    "ong": "Página Libro de Reclamaciones",
+    "aviacion": "Página Libro de Reclamaciones",
+    "drogueria": "Página Libro de Reclamaciones"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "empresa",
+       "ONG o Jet Farm",
+       {},
+       true
+      ],
+      [
+       "responsable",
+       "Quién responde los reclamos",
+       {},
+       true
+      ],
+      [
+       "correo",
+       "Dónde se reciben",
+       {},
+       true
+      ],
+      [
+       "numeracion",
+       "Desde qué número empieza",
+       {}
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "imagen",
+   "hoja": "Logos y fotos",
+   "area": "Marketing",
+   "confirmado": true,
+   "nombre": "Logos y fotos propias",
+   "pide": "El logo final y fotos reales de cada web, con permiso de quienes aparecen.",
+   "formato": "Logo en SVG o PDF. Fotos en JPG, de 2000 píxeles o más.",
+   "cubre": {
+    "ong": [
+     "Logo y fotos"
+    ],
+    "aviacion": [
+     "Logo y fotos"
+    ],
+    "drogueria": [
+     "Logo y fotos"
+    ]
+   },
+   "entra": {
+    "ong": "Imágenes del sitio",
+    "aviacion": "Carpeta assets",
+    "drogueria": "Carpeta assets/fotos"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "web",
+       "ONG, Aviación o Droguería",
+       {},
+       true
+      ],
+      [
+       "archivo",
+       "Nombre del archivo",
+       {},
+       true
+      ],
+      [
+       "que_muestra",
+       "Almacén, avión, charla de salud",
+       {},
+       true
+      ],
+      [
+       "permiso",
+       "Si las personas autorizaron publicarla",
+       {},
+       true
+      ]
+     ]
+    }
+   ]
+  }
+ ],
  "proyectos": {
   "auditor": {
-   "cambio": "2026-12-23T09:50:40-05:00",
+   "cambio": "2026-12-23T12:09:53-05:00",
    "falta": [
     {
      "categoria": "Lo que registra el médico",
@@ -124,6 +2147,36 @@
      "hoy": "160 órdenes inventadas",
      "real": "Recetas, exámenes y hoja de consumo de esas mismas atenciones",
      "uso": "Es lo que la historia tiene que justificar",
+     "listo": false
+    },
+    {
+     "categoria": "Lo que registra el médico",
+     "nombre": "Seguros",
+     "estado": "Smoke",
+     "hoy": "De prueba: Andino v1, Valle v2, Particular y SOAT",
+     "real": "Los nombres de todas las aseguradoras, con SOAT y particular",
+     "uso": "Cada seguro puede tener sus propias reglas",
+     "quien": "Contabilidad y Gerencia",
+     "listo": false
+    },
+    {
+     "categoria": "Lo que registra el médico",
+     "nombre": "Sedes y servicios",
+     "estado": "Smoke",
+     "hoy": "Nombres de trabajo: Cusco y Valle",
+     "real": "Los nombres oficiales de las sedes y servicios",
+     "uso": "Ordena y busca las atenciones",
+     "quien": "Gerencia",
+     "listo": false
+    },
+    {
+     "categoria": "Lo que registra el médico",
+     "nombre": "Médicos",
+     "estado": "Smoke",
+     "hoy": "Cada uno escribe su nombre al guardar",
+     "real": "La lista de médicos, con su CMP y especialidad",
+     "uso": "Cada registro queda a nombre de quien lo hizo",
+     "quien": "Gerencia",
      "listo": false
     },
     {
@@ -157,7 +2210,7 @@
    ]
   },
   "calculadora": {
-   "cambio": "2026-12-23T13:53:12+00:00",
+   "cambio": "2026-12-23T16:17:38+00:00",
    "falta": [
     {
      "categoria": "Productos y proveedores",
@@ -238,11 +2291,21 @@
      "uso": "Cada persona tendrá su acceso y verá solo lo suyo",
      "quien": "Gerencia",
      "listo": false
+    },
+    {
+     "categoria": "Personas",
+     "nombre": "Sedes y servicios",
+     "estado": "Smoke",
+     "hoy": "Nombres de trabajo: Cusco y Valle",
+     "real": "Los nombres oficiales de las sedes y servicios",
+     "uso": "Admisión los elige en cada solicitud",
+     "quien": "Gerencia",
+     "listo": false
     }
    ]
   },
   "jet-farm": {
-   "cambio": "2026-12-23T14:00:15+00:00",
+   "cambio": "2026-12-23T15:58:04+00:00",
    "falta": [
     {
      "categoria": "Productos y proveedores",
@@ -322,6 +2385,26 @@
      "real": "Las facturas de proveedores que están pendientes de pago",
      "uso": "Muestra cuánto se debe y cuándo vence",
      "quien": "Contabilidad",
+     "listo": false
+    },
+    {
+     "categoria": "Personas y sedes",
+     "nombre": "Farmacias",
+     "estado": "Smoke",
+     "hoy": "Nombres de trabajo: Farmacia Cusco y Farmacia Valle",
+     "real": "Los nombres oficiales de las farmacias y almacenes",
+     "uso": "Dice quién pidió y a dónde se despacha",
+     "quien": "Gerencia",
+     "listo": false
+    },
+    {
+     "categoria": "Personas y sedes",
+     "nombre": "Quién aprueba las compras",
+     "estado": "Smoke",
+     "hoy": "Firma «Gerencia de prueba»",
+     "real": "Las personas que pueden aprobar, con su cargo",
+     "uso": "Cada orden queda a nombre de quien la aprobó",
+     "quien": "Gerencia",
      "listo": false
     }
    ]
@@ -413,6 +2496,15 @@
      "hoy": "Vacío",
      "real": "Como figura en la ficha RUC",
      "uso": "Completar la información legal",
+     "listo": false
+    },
+    {
+     "nombre": "Logo y fotos",
+     "estado": "Generado",
+     "hoy": "Nombre en texto y fotos de licencia libre",
+     "real": "Logo final y fotos propias",
+     "uso": "Mostrar los aviones y el servicio reales",
+     "quien": "Marketing",
      "listo": false
     },
     {

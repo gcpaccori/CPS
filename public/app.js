@@ -4,7 +4,7 @@
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
   const hora = iso => new Date(iso).toLocaleString('es-PE', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Lima' })
   const GRUPOS = [['sistemas', 'Sistemas internos'], ['sitios', 'Sitios web']]
-  let fichas = [], avance = {}, al = null, envivo = false
+  let fichas = [], pedidos = [], avance = {}, al = null, envivo = false
 
   const externo = (url, texto, clase) => `<a class="${clase}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${texto}</a>`
   const faltan = p => avance[p.id].falta.filter(x => !x.listo).length
@@ -71,10 +71,39 @@
     <section><div class="cabeza"><h2>${frase(p)}</h2>${sistema ? externo(p.url + p.datos, 'Cargar los datos reales', 'enlace') : ''}</div>${tabla(p)}</section>`
   }
 
+  // El pedido único: cada dato una sola vez, agrupado por quien lo entrega.
+  const CORTO = { 'jet-farm': 'Jet Farm compras', ong: 'ONG', aviacion: 'Aviación', drogueria: 'Droguería' }
+  const ficha = id => fichas.find(p => p.id === id)
+  const cubiertos = (pedido, id) => (pedido.cubre[id] || []).map(n => avance[id].falta.find(x => x.nombre === n)).filter(Boolean)
+  const recibido = pedido => Object.keys(pedido.cubre).every(id => cubiertos(pedido, id).every(x => x.listo))
+  const pestanas = actual => `<nav class="vistas" aria-label="Cómo ver los datos">${[['#/datos', 'Pedido único'], ['#/datos/proyectos', 'Por proyecto']].map(([h, t]) => `<a href="${h}"${h === actual ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`
+  const columnas = (t, usan) => `<div class="desliza" tabindex="0" role="region" aria-label="Columnas"><table><thead><tr><th scope="col">Columna</th><th scope="col">Qué va ahí</th>${usan.map(id => `<th scope="col">En ${esc(CORTO[id] || ficha(id).nombre)}</th>`).join('')}</tr></thead>
+    <tbody>${t.campos.map(([c, que, en, si]) => `<tr><th scope="row"><code>${esc(c)}</code>${si ? '<small>Obligatoria</small>' : ''}</th><td>${esc(que)}</td>${usan.map(id => `<td>${en[id] ? `<code>${esc(en[id])}</code>` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+  const pedido = x => {
+    const usan = Object.keys(x.cubre)
+    return `<details class="pedido" id="${x.id}"><summary><span><b>${esc(x.nombre)}</b><small>${esc(x.pide)}</small></span><span class="usan">${usan.map(id => esc(CORTO[id] || ficha(id).nombre)).join(', ')}</span></summary>
+      <div class="cuerpo"><p>${recibido(x) ? 'Ya se recibió.' : x.confirmado ? `Lo entrega ${esc(x.area)}, como se dijo en las reuniones.` : `Proponemos que lo entregue ${esc(x.area)}. Falta confirmarlo.`} ${x.formato ? esc(x.formato) : `Va en la hoja «${esc(x.hoja)}» del Excel.`}</p>
+      <h4>Dónde entra</h4><dl class="entra">${usan.map(id => `<div><dt>${esc(CORTO[id] || ficha(id).nombre)}</dt><dd>${esc(x.entra[id])}<small>Hoy: ${esc(cubiertos(x, id).map(y => y.listo ? 'recibido' : y.hoy).join('. ') || 'sin dato')}</small></dd></div>`).join('')}</dl>
+      ${x.tablas.map(t => `<h4>${esc(t.nombre || 'Columnas')}</h4>${columnas(t, usan.filter(id => t.campos.some(c => c[2][id])))}`).join('')}</div></details>`
+  }
+
+  function vistaPedido() {
+    const faltan = pedidos.filter(x => !recibido(x)), puntos = fichas.flatMap(p => avance[p.id].falta.map(x => ({ ...x, id: p.id })))
+    // Un dato nuevo en un proyecto que todavía no está en ningún pedido.
+    const sueltos = puntos.filter(x => !x.listo && !pedidos.some(q => q.cubre[x.id]?.includes(x.nombre)))
+    return `<div class="titulo"><h1>${faltan.length ? `${faltan.length} pedidos a la clínica, sin repetir ninguno` : 'La clínica ya entregó todo'}</h1>
+    <p>Reúnen los ${puntos.filter(x => !x.listo).length} datos que hoy faltan o son smoke en los ${fichas.length} proyectos. Lo que usan varios se pide una sola vez.</p>
+    <div class="acciones"><button type="button" class="boton" id="excel">Descargar el Excel para llenar</button><span class="nota">Un solo archivo, una hoja por pedido. Sin datos de pacientes.</span></div></div>
+    ${pestanas('#/datos')}
+    ${[...new Set(pedidos.map(x => x.area))].map(a => `<section><h2>${esc(a)}</h2><div class="tabla">${pedidos.filter(x => x.area === a).map(pedido).join('')}</div></section>`).join('')}
+    ${sueltos.length ? `<section><h2>Nuevos, por asignar</h2><div class="tabla">${sueltos.map(x => `<div class="fila"><span><b>${esc(x.nombre)}</b><small>${esc(ficha(x.id).nombre)}</small></span></div>`).join('')}</div></section>` : ''}`
+  }
+
   function vistaDatos() {
     const todos = fichas.flatMap(p => avance[p.id].falta), total = todos.filter(x => !x.listo).length
     return `<div class="titulo"><h1>${total ? `${total === 1 ? 'Falta 1 punto' : `Faltan ${total} puntos`} entre los ${fichas.length} proyectos` : 'No falta nada'}</h1>
-    <p>Conviene empezar por la base de Farmacia: sus productos sirven para el Auditor, la Calculadora, Jet Farm y la Droguería.</p></div>
+    <p>Aquí un dato que usan varios proyectos aparece en cada uno. Para pedirlos, usa el pedido único.</p></div>
+    ${pestanas('#/datos/proyectos')}
     <dl class="guia">${ESTADOS.map(([e, t]) => `<div><dt><span class="marca-e ${e.toLowerCase()}">${e}</span> <b>${todos.filter(x => !x.listo && x.estado === e).length}</b></dt><dd>${t}</dd></div>`).join('')}</dl>
     ${fichas.map(p => `<section><div class="cabeza"><h2><a href="#/proyecto/${p.id}">${esc(p.nombre)}</a></h2>${p.datos ? externo(p.url + p.datos, `Cargar los datos reales<span class="oculto"> de ${esc(p.nombre)}</span>`, 'enlace') : ''}</div>${tabla(p)}</section>`).join('')}`
   }
@@ -82,10 +111,11 @@
   let anterior = null
   function pintar(mover) {
     const [, vista, id] = location.hash.split('/')
-    $('vista').innerHTML = vista === 'proyecto' ? vistaProyecto(id) : vista === 'datos' ? vistaDatos() : vistaProyectos()
+    $('vista').innerHTML = vista === 'proyecto' ? vistaProyecto(id) : vista === 'datos' ? (id === 'proyectos' ? vistaDatos() : vistaPedido()) : vistaProyectos()
     document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === (vista === 'datos' ? 'datos' : 'proyectos')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current') })
     const p = vista === 'proyecto' && fichas.find(x => x.id === id)
     document.title = `${p ? p.nombre : vista === 'datos' ? 'Datos' : 'Proyectos'} · CPS`
+    if ($('excel')) $('excel').onclick = () => descargarExcel(pedidos.filter(x => !recibido(x)))
     $('pie').textContent = `${envivo ? 'Leído de los 6 proyectos' : 'Último avance guardado'}, ${hora(al)}`
     if (mover && anterior !== location.hash) { scrollTo(0, 0); $('vista').focus({ preventScroll: true }) }
     anterior = location.hash
@@ -95,7 +125,7 @@
     const r = await fetch('/respaldo.json')
     if (!r.ok) throw new Error(r.status)
     const guardado = await r.json()
-    fichas = guardado.fichas; avance = guardado.proyectos; al = guardado.al
+    fichas = guardado.fichas; pedidos = guardado.pedidos; avance = guardado.proyectos; al = guardado.al
     pintar()
     addEventListener('hashchange', () => pintar(true))
     try {
@@ -105,7 +135,10 @@
       envivo = fichas.every(p => nuevo.proyectos[p.id]?.falta)
       if (envivo) al = nuevo.al
       for (const p of fichas) Object.assign(avance[p.id], nuevo.proyectos[p.id])
+      // Lo que ya se había abierto para leer sigue abierto.
+      const abiertos = [...document.querySelectorAll('details[open]')].map(d => d.id)
       pintar()
+      abiertos.forEach(d => { if ($(d)) $(d).open = true })
       renovarMiniaturas()
     } catch { /* Sin conexión queda el respaldo, y el pie lo dice. */ }
   }
