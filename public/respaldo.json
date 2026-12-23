@@ -1,5 +1,5 @@
 {
- "al": "2026-12-23T17:26:31.392Z",
+ "al": "2026-12-23T17:41:47.123Z",
  "fichas": [
   {
    "id": "auditor",
@@ -1067,6 +1067,65 @@
        {
         "auditor": "seccion"
        }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "limites",
+   "hoja": "Límites de los avisos",
+   "area": "Auditoría médica",
+   "nombre": "Límites para avisar de un dato poco creíble",
+   "pide": "Basta una fila: confirmar o corregir los límites que proponemos. Son avisos, no impiden guardar.",
+   "cubre": {
+    "auditor": [
+     "Límites de los avisos"
+    ]
+   },
+   "entra": {
+    "auditor": "Los avisos que ve el médico al escribir. Se ajustan en el código, no se importan"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "intervalos_en_horas",
+       "Cada cuántas horas es habitual indicar un medicamento. Proponemos 1, 2, 3, 4, 6, 8, 12, 24, 36, 48, 72, 96 y 168",
+       {},
+       true
+      ],
+      [
+       "piden_numero_de_dias",
+       "Qué medicamentos deben decir por cuántos días. Proponemos antibióticos, analgésicos, antivirales y corticoides",
+       {},
+       true
+      ],
+      [
+       "dias_maximos",
+       "Desde cuántos días avisar. Proponemos más de 180",
+       {},
+       true
+      ],
+      [
+       "temperatura",
+       "Mínima y máxima posibles. Proponemos 24 a 44 °C",
+       {}
+      ],
+      [
+       "presion_arterial",
+       "Mínima y máxima posibles. Proponemos sistólica de 40 a 300 y diastólica hasta 200",
+       {}
+      ],
+      [
+       "frecuencia_cardiaca",
+       "Mínima y máxima posibles. Proponemos 20 a 300",
+       {}
+      ],
+      [
+       "edad_maxima",
+       "Proponemos 115 años",
+       {}
       ]
      ]
     }
@@ -2190,6 +2249,16 @@
     },
     {
      "categoria": "Lo que se debe cumplir",
+     "nombre": "Límites de los avisos",
+     "estado": "Generado",
+     "hoy": "Propuestos por nosotros: intervalos poco habituales y tratamientos sin número de días",
+     "real": "Los límites que apruebe Auditoría médica: cada cuántas horas, cuántos días y qué signos vitales son posibles",
+     "uso": "Avisa de un dato poco creíble, sin impedir guardar",
+     "quien": "Auditoría médica",
+     "listo": false
+    },
+    {
+     "categoria": "Lo que se debe cumplir",
      "nombre": "Diagnósticos principales",
      "estado": "Smoke",
      "hoy": "338 códigos CIE-10 reales, con frecuencias inventadas",
@@ -2210,7 +2279,7 @@
    ]
   },
   "calculadora": {
-   "cambio": "2026-12-23T16:17:38+00:00",
+   "cambio": "2026-12-23T17:30:50+00:00",
    "falta": [
     {
      "categoria": "Productos y proveedores",
@@ -2305,7 +2374,7 @@
    ]
   },
   "jet-farm": {
-   "cambio": "2026-12-23T15:58:04+00:00",
+   "cambio": "2026-12-23T17:39:59+00:00",
    "falta": [
     {
      "categoria": "Productos y proveedores",

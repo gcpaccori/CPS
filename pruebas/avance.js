@@ -30,7 +30,7 @@ test('cada dato dice su estado y para qué sirve; los de los sistemas, además, 
   for (const [id, categorias] of Object.entries(datos)) {
     const lista = respaldo.proyectos[id].falta
     assert.equal(lista.length, Object.values(categorias).flat().length, id)
-    assert.ok(lista.every(x => x.categoria !== 'Otros' && x.estado === 'Smoke'), id)
+    assert.ok(lista.every(x => x.categoria !== 'Otros' && x.estado === (x.nombre === 'Límites de los avisos' ? 'Generado' : 'Smoke')), id)
   }
   const lista = pendientes(de('auditor'), ['const smoke={"reglas":[{},{}],"tabla_nueva":[{}],"diccionario":[{}],"atenciones":[{"sede":"Sur","cobertura":"SOAT"}]};'])
   assert.deepEqual(lista.filter(x => /Reglas|nueva|Seguros/.test(x.nombre)).map(x => [x.categoria, x.nombre, x.hoy]), [['Lo que registra el médico', 'Seguros', 'De prueba: SOAT'], ['Lo que se debe cumplir', 'Reglas del manual médico', '2 reglas inventadas'], ['Otros', 'tabla_nueva', '1 filas']])

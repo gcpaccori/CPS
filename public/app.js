@@ -92,7 +92,7 @@
     // Un dato nuevo en un proyecto que todavía no está en ningún pedido.
     const sueltos = puntos.filter(x => !x.listo && !pedidos.some(q => q.cubre[x.id]?.includes(x.nombre)))
     return `<div class="titulo"><h1>${faltan.length ? `${faltan.length} pedidos a la clínica, sin repetir ninguno` : 'La clínica ya entregó todo'}</h1>
-    <p>Reúnen los ${puntos.filter(x => !x.listo).length} datos que hoy faltan o son smoke en los ${fichas.length} proyectos. Lo que usan varios se pide una sola vez.</p>
+    <p>Reúnen los ${puntos.filter(x => !x.listo).length} datos que hoy faltan, son smoke o están por confirmar en los ${fichas.length} proyectos. Lo que usan varios se pide una sola vez.</p>
     <div class="acciones"><button type="button" class="boton" id="excel">Descargar el Excel para llenar</button><span class="nota">Un solo archivo, una hoja por pedido. Sin datos de pacientes.</span></div></div>
     ${pestanas('#/datos')}
     ${[...new Set(pedidos.map(x => x.area))].map(a => `<section><h2>${esc(a)}</h2><div class="tabla">${pedidos.filter(x => x.area === a).map(pedido).join('')}</div></section>`).join('')}
