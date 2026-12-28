@@ -12,7 +12,7 @@
 <cellXfs count="8"><xf/><xf fontId="1" applyFont="1"/><xf fontId="2" fillId="2" applyFont="1" applyFill="1"/><xf fontId="3" fillId="3" applyFont="1" applyFill="1"/><xf fontId="4" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="49" applyNumberFormat="1"/><xf/><xf applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`
   // Lo demás se guarda como texto: así no se pierden los ceros de un RUC, un CCI o un código.
-  const NUMERO = /^(cantidad|precio|costo|total|importe|igv|pagado|gasto|porcentaje|descuento|impuesto|cobertura|tipo_cambio|contenido$|dias|mora_|rechazadas|solicitado|entregado|usado|devuelto|puesto|atenciones$|linea)/
+  const NUMERO = /^(cantidad|precio|costo|total|importe|igv|adelanto_|velocidad|alcance|pagado|gasto|porcentaje|descuento|impuesto|cobertura|tipo_cambio|contenido$|dias|mora_|rechazadas|solicitado|entregado|usado|devuelto|puesto|atenciones$|linea)/
 
   const hoja = (filas, anchos, extra = '') => CABEZA + `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${extra}<cols>${anchos.map(([w, s = 0], i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" style="${s}" customWidth="1"/>`).join('')}</cols><sheetData>${
     filas.map((f, r) => `<row r="${r + 1}">${f.map(([t, s], c) => `<c r="${letra(c)}${r + 1}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xml(t)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`
@@ -24,11 +24,12 @@
       ...['Cada hoja se llena una sola vez, aunque la usen varios sistemas.', 'En cada hoja, la fila 1 es la columna y la fila 2 la explica. Llenen desde la fila 3.', 'Las columnas de color oscuro son obligatorias. Lo que no tengan, déjenlo vacío.',
         'Usen el mismo código de producto, el mismo RUC y el mismo nombre de seguro en todas las hojas.', 'Fechas como 2026-12-31. Precios sin IGV.', 'No incluyan nombres, documentos, teléfonos ni historias que identifiquen a un paciente.', 'Si su sistema ya exporta estos datos, basta esa exportación.'].map(t => [[t, 0]]), [],
       ['Hoja', 'Quién la llena', 'Qué va'].map(t => [t, 2]),
-      ...tablas.map(({ p, t, nombre }) => [[nombre, 7], [p.area + (p.confirmado ? '' : ' (por confirmar)'), 7], [[t.nombre && t.nombre + '.', p.pide, p.formato].filter(Boolean).join(' '), 7]])
+      ...tablas.map(({ p, t, nombre }) => [[nombre, 7], [p.area + (p.confirmado ? '' : ' (por confirmar)'), 7], [[t.nombre && t.nombre + '.', p.pide, p.formato].filter(Boolean).join(' '), 7]]),
+      ...pedidos.filter(p => !p.tablas.length).map(p => [['Archivo aparte', 7], [p.area + (p.confirmado ? '' : ' (por confirmar)'), 7], [`${p.nombre}. ${p.pide} ${p.formato || ''}`, 7]])
     ]
     return [['Cómo llenarlo', hoja(guia, [[28], [38], [95]])]].concat(tablas.map(({ t, nombre }) => [nombre, hoja(
-      [t.campos.map(c => [c[0], c[3] ? 2 : 3]), t.campos.map(c => [c[1], 4])],
-      t.campos.map(c => [Math.max(18, c[0].length + 4), NUMERO.test(c[0]) ? 6 : 5]),
+      [t.campos.map(c => [c[0], c[3] ? 2 : 3]), t.campos.map(c => [c[1], 4]), ...(t.filas || []).map(f => f.map(v => [v, 7]))],
+      t.campos.map((c, i) => [t.filas ? (i === 1 ? 70 : 34) : Math.max(18, c[0].length + 4), t.filas ? 7 : NUMERO.test(c[0]) ? 6 : 5]),
       '<sheetViews><sheetView workbookViewId="0"><pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>')]))
   }
 

@@ -32,7 +32,11 @@ section>h2{margin-bottom:16px}
 .tarjeta{background:#fff;border:1px solid var(--linea);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;padding:0 20px 18px}
 .tarjeta .mini{margin:0 -20px 18px;border-bottom:1px solid var(--linea);overflow:hidden}
 .mini{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#fff}
-.mini img{width:100%}
+.foto{display:block;height:100%;background:var(--linea)}
+.foto img{width:100%}
+.foto:empty{animation:espera 1.2s ease-in-out infinite alternate}
+@keyframes espera{to{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.foto:empty{animation:none}}
 .mini:hover{filter:brightness(.97)}
 .tarjeta p{color:var(--suave);margin-top:4px}
 .estado{display:grid;gap:7px}
@@ -65,9 +69,10 @@ section>h2{margin-bottom:16px}
 .marca-e{display:inline-flex;align-items:baseline;gap:8px;font-weight:600}
 .marca-e::before{content:"";width:10px;height:10px;border-radius:50%;flex:none;border:2px solid var(--oro);background:var(--oro)}
 .marca-e.generado::before{border-color:#3b7fb5;background:#3b7fb5}
+.marca-e.parcial::before{background:linear-gradient(90deg,var(--accion) 50%,transparent 50%);border-color:var(--accion)}
 .marca-e.falta::before{border-color:#8b9a94;background:none}
 .marca-e.listo::before{border-color:var(--accion);background:var(--accion)}
-.guia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;margin:28px 0 0;padding:20px 0 0;border-top:1px solid var(--linea)}
+.guia{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 32px;margin:28px 0 0;padding:20px 0 0;border-top:1px solid var(--linea)}
 .guia dt{font-size:18px;display:flex;align-items:baseline;gap:6px}.guia dt b{font-weight:650}.guia dd{margin:4px 0 0;color:var(--suave)}
 
 .titulo .acciones{margin-top:22px}

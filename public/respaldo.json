@@ -1,21 +1,26 @@
 {
- "al": "2026-12-23T17:55:28.173Z",
+ "al": "2026-12-28T22:41:28.332Z",
+ "miniaturas": "2026-12-28T22:40:28.091Z",
  "fichas": [
   {
    "id": "auditor",
    "grupo": "sistemas",
    "nombre": "Auditor",
    "url": "https://cps-auditor.vercel.app",
-   "muestra": "/#/atencion/AT-401",
    "datos": "/#/datos",
-   "resumen": "El médico escribe la atención y el sistema avisa si la historia no sustenta lo que ordena.",
-   "avance": "El flujo completo funciona con datos smoke",
+   "resumen": "El médico escribe la historia y el sistema comprueba con el manual de la clínica si sustenta lo que ordena.",
+   "avance": "Abierto, con el manual de la clínica y casos de prueba",
    "funciona": [
-    "El médico escribe todo en una sola caja de texto",
-    "Detecta el diagnóstico, la receta, los estudios y los materiales",
-    "Señala lo que falta según el manual y no deja guardar hasta completarlo",
-    "Una IA compara cada orden con los síntomas y advierte lo que no encaja",
-    "Reglas del manual e historial con la frase que sustentó cada registro"
+    "La historia se escribe por secciones y se revisa con cada tecla",
+    "La ficha del manual de cada diagnóstico, con sus hallazgos y exámenes de un toque",
+    "Señala lo que falta, y no deja guardar hasta completarlo o asumir la responsabilidad",
+    "Compara la misma atención con SOAT, EPS, accidentes personales y SCTR",
+    "Avisa lo que se contradice, con las dos frases a la vista",
+    "Una segunda lectura con IA, que solo avisa"
+   ],
+   "todavia": [
+    "Conectarse con el sistema de historias clínicas",
+    "Un acceso con usuario para cada médico"
    ]
   },
   {
@@ -24,14 +29,21 @@
    "nombre": "Calculadora",
    "url": "https://cps-calculadora.vercel.app",
    "datos": "/#/datos",
-   "resumen": "Se escribe lo que necesita el paciente y sale el precio, a cualquier hora.",
-   "avance": "El flujo completo funciona con datos smoke",
+   "resumen": "Se sube la foto de la receta, el proveedor cotiza y el precio para el paciente sale solo.",
+   "avance": "Abierta, con cuentas para la clínica y sus proveedores",
    "funciona": [
-    "Se escribe «10 tornillos, 1 placa» y el precio sale al instante",
-    "Aplica el convenio de cada aseguradora",
-    "Pide al proveedor, que cotiza en el mismo sistema",
-    "Entregas, devoluciones y consumo por material",
-    "Liquidación con comprobante simulado"
+    "Una hoja de receta como la de papel, en foto o escrita",
+    "«Copiar enlace» para que cada proveedor ponga sus precios",
+    "Precio según el seguro y el plan, a cualquier hora",
+    "Varios proveedores compiten y la clínica elige",
+    "Vale por lo que sobra: solo se cobra lo usado",
+    "Facturas por pagar que nacen de la cotización",
+    "Precios mes a mes, y puntualidad de cada proveedor"
+   ],
+   "todavia": [
+    "Guardar la atención completa en una base compartida",
+    "Una cuenta por cada área",
+    "Emitir el comprobante real"
    ]
   },
   {
@@ -40,14 +52,21 @@
    "nombre": "Jet Farm, compras",
    "url": "https://jet-farm-cps.vercel.app",
    "datos": "/#/datos",
-   "resumen": "Se pega la lista de lo que falta y propone a quién comprarle cada producto.",
-   "avance": "El flujo completo funciona con datos smoke",
+   "resumen": "Compara proveedores, compra e importa, y sigue cada pedido hasta la factura.",
+   "avance": "Abierto, con una compra real de prueba preparada",
    "funciona": [
-    "Se escribe o pega la lista en una sola caja",
-    "Muestra juntas las ofertas del mes, propone una y la compara con el mes anterior",
-    "Genera las órdenes al aprobar y avisa los atrasos",
-    "Almacén con lotes, vencimientos y salidas a cada farmacia",
-    "Facturas, pagos y saldos"
+    "La lista se escribe o se pega en una sola caja",
+    "Los proveedores ponen sus precios con un enlace, en español o inglés",
+    "Compara las ofertas del mes, propone una y puede pedir todo a un solo proveedor",
+    "Importación por etapas: cotización, adelanto, pedido, llegada, factura y pago",
+    "El cliente ve en qué va su pedido, como en un courier",
+    "Lee el Excel de compras de la clínica, sin datos de pacientes",
+    "Almacén con lotes y vencimientos"
+   ],
+   "todavia": [
+    "Guardar las compras en una base compartida",
+    "Que el seguimiento del cliente se actualice solo",
+    "Predecir precios con más meses de compras"
    ]
   },
   {
@@ -55,14 +74,18 @@
    "grupo": "sitios",
    "nombre": "One Sky Peru, ONG",
    "url": "https://cps-ong.vercel.app/?lang=es",
-   "resumen": "Presenta la ONG y su trabajo, y recibe donaciones y voluntarios.",
+   "resumen": "Presenta la ONG y su trabajo, e invita a donar y participar.",
    "avance": "13 páginas en español e inglés",
    "funciona": [
-    "Portada, nosotros y programas",
-    "Prevención, emergencias y capacitación",
-    "Objetivos de Desarrollo Sostenible y transparencia",
-    "Página para donar, lista para recibir la cuenta",
-    "Formas de participar y contacto"
+    "Portada «Viva la vida», con cometas y fotos del Perú",
+    "Se abre en español o inglés según el país",
+    "Programas, prevención, emergencias y capacitación",
+    "Donar, preparado para una cuenta en soles y otra en dólares",
+    "Transparencia, formas de participar y contacto"
+   ],
+   "todavia": [
+    "Recibir donaciones y mensajes",
+    "Recibir reclamos"
    ]
   },
   {
@@ -70,13 +93,18 @@
    "grupo": "sitios",
    "nombre": "Jet Farm Aviación",
    "url": "https://cps-jet-farm-aviacion.vercel.app/?lang=es",
-   "resumen": "Ofrece traslado aeromédico de cama a cama y vuelos chárter.",
+   "resumen": "Ofrece traslado aeromédico de cama a cama y vuelos chárter, en el Perú y a otros países.",
    "avance": "6 páginas en español e inglés",
    "funciona": [
-    "Mapa para elegir origen y destino, con tiempo estimado",
+    "Planeta con aeropuertos de todo el mundo y el Perú resaltado",
+    "Origen y destino por ciudad, país o código, con tiempo estimado",
     "Traslado aeromédico de cama a cama",
-    "Vuelos chárter y aeropuertos de altura",
+    "Vuelos chárter a Machu Picchu, Manu y otros destinos",
     "Solicitud de cotización para copiar o imprimir"
+   ],
+   "todavia": [
+    "Recibir las solicitudes por WhatsApp o correo",
+    "Recibir reclamos"
    ]
   },
   {
@@ -91,6 +119,10 @@
     "Requerimiento que se descarga en PDF, CSV o texto",
     "Ficha para que un proveedor ofrezca productos",
     "Calidad sanitaria e información legal"
+   ],
+   "todavia": [
+    "Recibir requerimientos y ofertas por correo o WhatsApp",
+    "Recibir reclamos"
    ]
   }
  ],
@@ -221,217 +253,6 @@
        "Total comprado en soles. De aquí salen los 100 más comprados",
        {
         "jet-farm": "valor"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "id": "compras",
-   "hoja": "Compras",
-   "area": "Farmacia y Logística",
-   "confirmado": true,
-   "nombre": "Compras de los últimos 12 meses",
-   "pide": "Una fila por producto comprado, como figura en la factura.",
-   "cubre": {
-    "calculadora": [
-     "Histórico de compras y precios"
-    ],
-    "jet-farm": [
-     "Precios anteriores"
-    ]
-   },
-   "entra": {
-    "calculadora": "Pantalla Datos, «Histórico de compras y precios»",
-    "jet-farm": "Pantalla Datos, «Precios anteriores»"
-   },
-   "tablas": [
-    {
-     "campos": [
-      [
-       "fecha",
-       "Fecha de la compra",
-       {
-        "calculadora": "fecha",
-        "jet-farm": "fecha"
-       },
-       true
-      ],
-      [
-       "codigo",
-       "El de la hoja Productos",
-       {
-        "calculadora": "codigo",
-        "jet-farm": "codigo_unico"
-       },
-       true
-      ],
-      [
-       "ruc_proveedor",
-       "El de la hoja Proveedores",
-       {
-        "calculadora": "proveedor",
-        "jet-farm": "proveedor_id"
-       },
-       true
-      ],
-      [
-       "cantidad",
-       "Cantidad comprada",
-       {
-        "calculadora": "cantidad",
-        "jet-farm": "cantidad"
-       },
-       true
-      ],
-      [
-       "unidad",
-       "Presentación comprada",
-       {
-        "jet-farm": "unidad"
-       },
-       true
-      ],
-      [
-       "moneda",
-       "PEN o USD",
-       {
-        "calculadora": "moneda",
-        "jet-farm": "moneda"
-       },
-       true
-      ],
-      [
-       "tipo_cambio",
-       "Solo si fue en dólares",
-       {
-        "jet-farm": "tipo_cambio"
-       }
-      ],
-      [
-       "precio_unitario",
-       "Por presentación y sin IGV",
-       {
-        "calculadora": "precio_unitario",
-        "jet-farm": "precio_unitario"
-       },
-       true
-      ],
-      [
-       "factura",
-       "Número de factura",
-       {
-        "calculadora": "factura"
-       }
-      ],
-      [
-       "fecha_prometida",
-       "Entrega pactada, si la tienen",
-       {
-        "jet-farm": "fecha_prometida"
-       }
-      ],
-      [
-       "fecha_recibida",
-       "Llegada real, si la tienen",
-       {
-        "jet-farm": "fecha_recibida"
-       }
-      ],
-      [
-       "conforme",
-       "«conforme» o el problema que hubo",
-       {
-        "jet-farm": "calidad_observada"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "id": "proveedores",
-   "hoja": "Proveedores",
-   "area": "Farmacia y Logística",
-   "nombre": "Proveedores actuales",
-   "pide": "Los que ya venden a la clínica, también los de material quirúrgico y los del exterior.",
-   "cubre": {
-    "calculadora": [
-     "Proveedores"
-    ],
-    "jet-farm": [
-     "Proveedores"
-    ]
-   },
-   "entra": {
-    "calculadora": "Pantalla Datos, «Proveedores»",
-    "jet-farm": "Pantalla Datos, «Proveedores»"
-   },
-   "tablas": [
-    {
-     "campos": [
-      [
-       "razon_social",
-       "Como figura en sus facturas",
-       {
-        "calculadora": "proveedor",
-        "jet-farm": "nombre"
-       },
-       true
-      ],
-      [
-       "ruc",
-       "11 dígitos. En los del exterior, un código propio",
-       {
-        "calculadora": "ruc",
-        "jet-farm": "proveedor_id"
-       },
-       true
-      ],
-      [
-       "pais",
-       "País de origen",
-       {
-        "jet-farm": "pais"
-       },
-       true
-      ],
-      [
-       "contacto",
-       "Persona de ventas",
-       {
-        "calculadora": "contacto"
-       }
-      ],
-      [
-       "correo",
-       "Correo de ventas",
-       {
-        "calculadora": "correo",
-        "jet-farm": "contacto"
-       },
-       true
-      ],
-      [
-       "telefono",
-       "Teléfono de ventas",
-       {
-        "calculadora": "telefono"
-       }
-      ],
-      [
-       "categorias",
-       "Qué les vende",
-       {
-        "calculadora": "categorias"
-       }
-      ],
-      [
-       "dias_entrega",
-       "Cuántos días suele demorar",
-       {
-        "jet-farm": "dias_entrega"
        }
       ]
      ]
@@ -601,6 +422,20 @@
        true
       ],
       [
+       "adelanto_pct",
+       "Porcentaje de adelanto, si se pactó",
+       {
+        "jet-farm": "adelanto_pct"
+       }
+      ],
+      [
+       "adelanto_pagado",
+       "Lo pagado como adelanto",
+       {
+        "jet-farm": "adelanto_pagado"
+       }
+      ],
+      [
        "fecha_comprometida",
        "Entrega pactada",
        {
@@ -723,275 +558,50 @@
    ]
   },
   {
-   "id": "atenciones",
-   "hoja": "Atenciones",
-   "area": "Sistemas, con Admisión",
-   "nombre": "Atenciones ya cerradas y cobradas",
-   "pide": "50 atenciones, las mismas para el Auditor y la Calculadora. Sin nombre, documento ni teléfono del paciente.",
+   "id": "acceso",
+   "hoja": "Sistema clínico",
+   "area": "Sistemas",
+   "confirmado": true,
+   "nombre": "Conexión con el sistema de historias clínicas",
+   "pide": "Cómo se puede leer: acceso, conexión o una exportación. No se piden historias de pacientes.",
    "cubre": {
     "auditor": [
-     "Atenciones",
-     "Historias clínicas",
-     "Órdenes y consumos"
-    ],
-    "calculadora": [
-     "Atenciones cerradas de ejemplo"
+     "Atenciones"
     ]
    },
    "entra": {
-    "auditor": "Pantalla Datos, «Atenciones», «Historias clínicas» y «Órdenes y consumos»",
-    "calculadora": "Pantalla Datos, «Atenciones cerradas de ejemplo»"
-   },
-   "tablas": [
-    {
-     "nombre": "Una fila por atención",
-     "campos": [
-      [
-       "atencion",
-       "Un código que no identifique al paciente",
-       {
-        "auditor": "codigo_atencion",
-        "calculadora": "atencion"
-       },
-       true
-      ],
-      [
-       "sede",
-       "La de la hoja Sedes",
-       {
-        "auditor": "sede"
-       }
-      ],
-      [
-       "servicio",
-       "Traumatología, emergencia",
-       {
-        "auditor": "servicio"
-       }
-      ],
-      [
-       "aseguradora",
-       "La de la hoja Convenios",
-       {
-        "auditor": "cobertura",
-        "calculadora": "aseguradora"
-       },
-       true
-      ],
-      [
-       "codigo_diagnostico",
-       "CIE-10 principal",
-       {
-        "auditor": "codigo_diagnostico"
-       },
-       true
-      ],
-      [
-       "anamnesis",
-       "Lo que el médico escribió, sin datos personales",
-       {
-        "auditor": "anamnesis"
-       },
-       true
-      ],
-      [
-       "antecedentes",
-       "Antecedentes registrados",
-       {
-        "auditor": "antecedentes"
-       }
-      ],
-      [
-       "alergias",
-       "Alergias registradas, o «no refiere»",
-       {
-        "auditor": "alergias"
-       }
-      ]
-     ]
-    },
-    {
-     "nombre": "Una fila por cada orden o material",
-     "hoja": "Órdenes y consumo",
-     "campos": [
-      [
-       "atencion",
-       "El mismo código de la hoja anterior",
-       {
-        "auditor": "codigo_atencion",
-        "calculadora": "atencion"
-       },
-       true
-      ],
-      [
-       "linea",
-       "1, 2, 3 dentro de la atención",
-       {
-        "auditor": "linea"
-       },
-       true
-      ],
-      [
-       "codigo",
-       "El de Productos, Material quirúrgico o Estudios",
-       {
-        "auditor": "codigo_prestacion",
-        "calculadora": "codigo"
-       },
-       true
-      ],
-      [
-       "motivo",
-       "Para qué se indicó",
-       {
-        "auditor": "motivo"
-       }
-      ],
-      [
-       "dosis",
-       "Dosis e indicación, en medicamentos",
-       {
-        "auditor": "dosis"
-       }
-      ],
-      [
-       "procedimiento",
-       "Cirugía en la que se usó el material",
-       {
-        "auditor": "procedimiento"
-       }
-      ],
-      [
-       "zona",
-       "Zona intervenida",
-       {
-        "auditor": "zona"
-       }
-      ],
-      [
-       "cantidad_informe",
-       "Unidades según el informe operatorio",
-       {
-        "auditor": "cantidad_informe"
-       }
-      ],
-      [
-       "solicitado",
-       "Unidades pedidas",
-       {
-        "calculadora": "solicitado"
-       }
-      ],
-      [
-       "entregado",
-       "Unidades entregadas",
-       {
-        "calculadora": "entregado"
-       }
-      ],
-      [
-       "usado",
-       "Unidades según la hoja de consumo",
-       {
-        "auditor": "cantidad_hoja_consumo",
-        "calculadora": "usado"
-       },
-       true
-      ],
-      [
-       "devuelto",
-       "Unidades devueltas",
-       {
-        "calculadora": "devuelto"
-       }
-      ],
-      [
-       "costo_unitario",
-       "Lo que costó a la clínica",
-       {
-        "calculadora": "costo_unitario"
-       },
-       true
-      ],
-      [
-       "precio_venta_unitario",
-       "Lo que se cobró por unidad",
-       {
-        "calculadora": "precio_venta_unitario"
-       }
-      ],
-      [
-       "total_facturado",
-       "Total cobrado por la línea",
-       {
-        "calculadora": "total_facturado"
-       },
-       true
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "id": "diagnosticos",
-   "hoja": "Diagnósticos",
-   "area": "Sistemas, con Admisión",
-   "nombre": "Los 50 diagnósticos más frecuentes",
-   "pide": "Contados en los últimos 6 meses.",
-   "cubre": {
-    "auditor": [
-     "Diagnósticos principales"
-    ]
-   },
-   "entra": {
-    "auditor": "Pantalla Datos, «Diagnósticos principales»"
+    "auditor": "Reemplaza los casos de prueba. Antes se pone acceso con usuario"
    },
    "tablas": [
     {
      "campos": [
       [
-       "codigo",
-       "Código CIE-10",
-       {
-        "auditor": "codigo"
-       },
+       "sistema",
+       "Nombre del sistema y quién lo desarrolló",
+       {},
        true
       ],
       [
-       "descripcion",
-       "Nombre del diagnóstico",
-       {
-        "auditor": "descripcion"
-       },
+       "forma",
+       "Conexión (API), base de datos o exportación",
+       {},
        true
       ],
       [
-       "puesto",
-       "Del 1 al 50",
-       {
-        "auditor": "orden_frecuencia"
-       }
+       "responsable",
+       "Con quién se coordina",
+       {},
+       true
       ],
       [
-       "atenciones",
-       "Cuántas atenciones hubo",
-       {
-        "auditor": "frecuencia"
-       }
+       "ambiente_de_prueba",
+       "Si hay uno sin pacientes reales: sí o no",
+       {}
       ],
       [
-       "periodo",
-       "Meses que se contaron",
-       {
-        "auditor": "periodo"
-       }
-      ],
-      [
-       "especialidad",
-       "La que más lo usa",
-       {
-        "auditor": "especialidad"
-       }
+       "condiciones",
+       "Permisos o contrato que haga falta firmar",
+       {}
       ]
      ]
     }
@@ -999,133 +609,102 @@
   },
   {
    "id": "manual",
-   "hoja": "Reglas médicas",
+   "hoja": "Manual",
    "area": "Auditoría médica",
-   "nombre": "Manual médico",
-   "pide": "El manual vigente. Con él se llenan las reglas, empezando por los 50 diagnósticos más frecuentes.",
+   "nombre": "Segunda parte del manual",
+   "pide": "Los 50 diagnósticos siguientes. La primera parte ya está cargada.",
+   "formato": "Basta el documento, en Word o PDF, como la primera parte.",
    "cubre": {
     "auditor": [
-     "Reglas del manual médico"
+     "Manual de la clínica",
+     "Segunda parte del manual"
     ]
    },
    "entra": {
-    "auditor": "Pantalla Reglas"
+    "auditor": "Pantalla Datos, «Fichas del manual»"
    },
-   "tablas": [
-    {
-     "campos": [
-      [
-       "codigo_diagnostico",
-       "A qué diagnóstico aplica, o * para todos",
-       {
-        "auditor": "codigo_diagnostico"
-       },
-       true
-      ],
-      [
-       "prestacion",
-       "Medicamento, estudio o material",
-       {
-        "auditor": "prestacion"
-       },
-       true
-      ],
-      [
-       "aseguradora",
-       "Seguro al que aplica, o * para todos",
-       {
-        "auditor": "cobertura"
-       },
-       true
-      ],
-      [
-       "debe_constar",
-       "Lo que la historia tiene que decir",
-       {
-        "auditor": "evidencias"
-       },
-       true
-      ],
-      [
-       "todas_o_alguna",
-       "Si se exige todo o basta uno",
-       {
-        "auditor": "condicion_todas_o_alguna"
-       },
-       true
-      ],
-      [
-       "mensaje",
-       "Aviso que verá el médico",
-       {
-        "auditor": "mensaje"
-       }
-      ],
-      [
-       "seccion",
-       "Página o sección del manual",
-       {
-        "auditor": "seccion"
-       }
-      ]
-     ]
-    }
-   ]
+   "tablas": []
   },
   {
-   "id": "limites",
-   "hoja": "Límites de los avisos",
+   "id": "criterios",
+   "hoja": "Criterios médicos",
    "area": "Auditoría médica",
-   "nombre": "Límites para avisar de un dato poco creíble",
-   "pide": "Basta una fila: confirmar o corregir los límites que proponemos. El médico corrige el dato o toca «Está bien» antes de guardar.",
+   "nombre": "Criterios que el doctor debe confirmar",
+   "pide": "Ya van escritos con nuestra propuesta. Basta aprobar o corregir cada uno.",
    "cubre": {
     "auditor": [
-     "Límites de los avisos"
+     "Criterios médicos"
     ]
    },
    "entra": {
-    "auditor": "Los avisos que ve el médico al escribir. Se ajustan en el código, no se importan"
+    "auditor": "Los avisos que ve el médico. Se ajustan en el código, no se importan"
    },
    "tablas": [
     {
      "campos": [
       [
-       "intervalos_en_horas",
-       "Cada cuántas horas es habitual indicar un medicamento. Proponemos 1, 2, 3, 4, 6, 8, 12, 24, 36, 48, 72, 96 y 168",
+       "tema",
+       "Qué se decide",
        {},
        true
       ],
       [
-       "piden_numero_de_dias",
-       "Qué medicamentos deben decir por cuántos días. Proponemos antibióticos, analgésicos, antivirales y corticoides",
+       "propuesta",
+       "Cómo funciona hoy",
        {},
        true
       ],
       [
-       "dias_maximos",
-       "Desde cuántos días avisar. Proponemos más de 180",
+       "decision",
+       "Sí, o el cambio",
        {},
        true
+      ]
+     ],
+     "filas": [
+      [
+       "Glasgow para pedir tomografía",
+       "El manual da dos límites: menor de 14, y 14 o menos. ¿Cuál vale?"
       ],
       [
-       "temperatura",
-       "Mínima y máxima posibles. Proponemos 24 a 44 °C",
-       {}
+       "Medicinas de cada grupo",
+       "Cuando el manual dice solo «AINEs» u otro grupo, usamos la farmacología general"
       ],
       [
-       "presion_arterial",
-       "Mínima y máxima posibles. Proponemos sistólica de 40 a 300 y diastólica hasta 200",
-       {}
+       "Antibiótico en SOAT",
+       "Tras varios días con la herida infectada. El mismo día, solo si hay fractura expuesta, mordedura o herida sucia"
       ],
       [
-       "frecuencia_cardiaca",
-       "Mínima y máxima posibles. Proponemos 20 a 300",
-       {}
+       "Asumir la responsabilidad",
+       "El médico puede seguir si escribe un motivo, que queda en el historial"
       ],
       [
-       "edad_maxima",
-       "Proponemos 115 años",
-       {}
+       "Cada cuántas horas",
+       "Avisar si no es 1, 2, 3, 4, 6, 8, 12, 24, 36, 48, 72, 96 o 168"
+      ],
+      [
+       "Medicinas que piden número de días",
+       "Antibióticos, analgésicos, antivirales y corticoides"
+      ],
+      [
+       "Días de tratamiento",
+       "Avisar si son más de 180"
+      ],
+      [
+       "Temperatura",
+       "Avisar fuera de 24 a 44 °C"
+      ],
+      [
+       "Presión arterial",
+       "Avisar si la sistólica sale de 40 a 300 o la diastólica pasa de 200"
+      ],
+      [
+       "Frecuencia cardiaca",
+       "Avisar fuera de 20 a 300"
+      ],
+      [
+       "Edad",
+       "Avisar si pasa de 115 años"
       ]
      ]
     }
@@ -1135,23 +714,15 @@
    "id": "quirurgico",
    "hoja": "Material quirúrgico",
    "area": "Traumatología y Centro quirúrgico",
-   "nombre": "Material quirúrgico y osteosíntesis",
-   "pide": "Placas, tornillos, clavos y sets. Va aparte porque Farmacia no maneja esta lista.",
+   "nombre": "Qué material quirúrgico se puede devolver",
+   "pide": "Los nombres ya se recibieron con las compras de 2026. Falta la medida, la zona y si se devuelve.",
    "cubre": {
-    "auditor": [
-     "Medicamentos, estudios y materiales"
-    ],
     "calculadora": [
      "Material quirúrgico y osteosíntesis"
-    ],
-    "jet-farm": [
-     "Productos"
     ]
    },
    "entra": {
-    "auditor": "Pantalla Datos, «Productos y estudios»",
-    "calculadora": "Pantalla Datos, «Material quirúrgico y osteosíntesis»",
-    "jet-farm": "Pantalla Datos, «Productos»"
+    "calculadora": "Pantalla Datos, «Material quirúrgico y osteosíntesis»"
    },
    "tablas": [
     {
@@ -1160,9 +731,7 @@
        "codigo",
        "Código que ya usan, distinto de los de Productos",
        {
-        "auditor": "codigo_prestacion",
-        "calculadora": "codigo",
-        "jet-farm": "codigo_origen"
+        "calculadora": "codigo"
        },
        true
       ],
@@ -1170,9 +739,7 @@
        "descripcion",
        "Tornillo cortical 3,5 mm",
        {
-        "auditor": "nombre",
-        "calculadora": "descripcion",
-        "jet-farm": "descripcion"
+        "calculadora": "descripcion"
        },
        true
       ],
@@ -1201,9 +768,7 @@
        "unidad",
        "Unidad o set",
        {
-        "auditor": "presentacion",
-        "calculadora": "unidad",
-        "jet-farm": "unidad"
+        "calculadora": "unidad"
        },
        true
       ],
@@ -1276,7 +841,7 @@
    "hoja": "Permisos sanitarios",
    "area": "Dirección técnica de la droguería",
    "nombre": "Permisos sanitarios de la droguería",
-   "pide": "Los números que se publican en su web.",
+   "pide": "Los números que se publican en su web, cuando DIGEMID los dé.",
    "cubre": {
     "drogueria": [
      "Autorización sanitaria",
@@ -1310,22 +875,336 @@
    ]
   },
   {
+   "id": "compras",
+   "hoja": "Compras",
+   "area": "Contabilidad y Gerencia",
+   "confirmado": true,
+   "nombre": "Compras de Farmacia de los últimos 12 meses",
+   "pide": "Como el Excel de material quirúrgico de 2026, que ya se recibió. Falta lo que compra Farmacia.",
+   "cubre": {
+    "calculadora": [
+     "Histórico de compras y precios"
+    ],
+    "jet-farm": [
+     "Precios anteriores"
+    ]
+   },
+   "entra": {
+    "calculadora": "Pantalla Datos, «Histórico de compras y precios»",
+    "jet-farm": "Pantalla Datos, «Precios anteriores»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "fecha",
+       "Fecha de la compra",
+       {
+        "calculadora": "fecha",
+        "jet-farm": "fecha"
+       },
+       true
+      ],
+      [
+       "codigo",
+       "El de la hoja Productos",
+       {
+        "calculadora": "codigo",
+        "jet-farm": "codigo_unico"
+       },
+       true
+      ],
+      [
+       "ruc_proveedor",
+       "El de la hoja Proveedores",
+       {
+        "calculadora": "proveedor",
+        "jet-farm": "proveedor_id"
+       },
+       true
+      ],
+      [
+       "cantidad",
+       "Cantidad comprada",
+       {
+        "calculadora": "cantidad",
+        "jet-farm": "cantidad"
+       },
+       true
+      ],
+      [
+       "unidad",
+       "Presentación comprada",
+       {
+        "jet-farm": "unidad"
+       },
+       true
+      ],
+      [
+       "moneda",
+       "PEN o USD",
+       {
+        "calculadora": "moneda",
+        "jet-farm": "moneda"
+       },
+       true
+      ],
+      [
+       "tipo_cambio",
+       "Solo si fue en dólares",
+       {
+        "jet-farm": "tipo_cambio"
+       }
+      ],
+      [
+       "precio_unitario",
+       "Por presentación y sin IGV",
+       {
+        "calculadora": "precio_unitario",
+        "jet-farm": "precio_unitario"
+       },
+       true
+      ],
+      [
+       "factura",
+       "Número de factura",
+       {
+        "calculadora": "factura"
+       }
+      ],
+      [
+       "fecha_prometida",
+       "Entrega pactada, si la tienen",
+       {
+        "jet-farm": "fecha_prometida"
+       }
+      ],
+      [
+       "fecha_recibida",
+       "Llegada real, si la tienen",
+       {
+        "jet-farm": "fecha_recibida"
+       }
+      ],
+      [
+       "conforme",
+       "«conforme» o el problema que hubo",
+       {
+        "jet-farm": "calidad_observada"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "proveedores",
+   "hoja": "Proveedores",
+   "area": "Contabilidad y Gerencia",
+   "confirmado": true,
+   "nombre": "Contactos de los proveedores",
+   "pide": "El correo y teléfono de ventas. Los nombres y RUC de material quirúrgico ya se recibieron.",
+   "cubre": {
+    "calculadora": [
+     "Proveedores"
+    ],
+    "jet-farm": [
+     "Proveedores"
+    ]
+   },
+   "entra": {
+    "calculadora": "Pantalla Datos, «Proveedores»",
+    "jet-farm": "Pantalla Datos, «Proveedores»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "razon_social",
+       "Como figura en sus facturas",
+       {
+        "calculadora": "proveedor",
+        "jet-farm": "nombre"
+       },
+       true
+      ],
+      [
+       "ruc",
+       "11 dígitos. En los del exterior, un código propio",
+       {
+        "calculadora": "ruc",
+        "jet-farm": "ruc"
+       },
+       true
+      ],
+      [
+       "pais",
+       "País de origen",
+       {
+        "jet-farm": "pais"
+       },
+       true
+      ],
+      [
+       "contacto",
+       "Persona de ventas",
+       {
+        "calculadora": "contacto",
+        "jet-farm": "persona"
+       }
+      ],
+      [
+       "correo",
+       "Correo de ventas",
+       {
+        "calculadora": "correo",
+        "jet-farm": "contacto"
+       },
+       true
+      ],
+      [
+       "telefono",
+       "Teléfono de ventas",
+       {
+        "calculadora": "telefono"
+       }
+      ],
+      [
+       "categorias",
+       "Qué les vende",
+       {
+        "calculadora": "categorias"
+       }
+      ],
+      [
+       "web",
+       "Página web, si tiene",
+       {
+        "jet-farm": "web"
+       }
+      ],
+      [
+       "dias_entrega",
+       "Cuántos días suele demorar",
+       {
+        "jet-farm": "dias_entrega"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "atenciones",
+   "hoja": "Atenciones",
+   "area": "Contabilidad y Gerencia",
+   "confirmado": true,
+   "nombre": "10 atenciones ya cobradas",
+   "pide": "Con lo pedido, lo usado, lo devuelto y lo que se facturó. Sin datos del paciente ni historia clínica.",
+   "cubre": {
+    "calculadora": [
+     "Atenciones cerradas de ejemplo"
+    ]
+   },
+   "entra": {
+    "calculadora": "Pantalla Datos, «Atenciones cerradas de ejemplo»"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "atencion",
+       "Un código que no identifique al paciente. Una fila por material",
+       {
+        "calculadora": "atencion"
+       },
+       true
+      ],
+      [
+       "aseguradora",
+       "La de la hoja Convenios",
+       {
+        "calculadora": "aseguradora"
+       },
+       true
+      ],
+      [
+       "codigo",
+       "El de Productos o Material quirúrgico",
+       {
+        "calculadora": "codigo"
+       },
+       true
+      ],
+      [
+       "solicitado",
+       "Unidades pedidas",
+       {
+        "calculadora": "solicitado"
+       }
+      ],
+      [
+       "entregado",
+       "Unidades entregadas",
+       {
+        "calculadora": "entregado"
+       }
+      ],
+      [
+       "usado",
+       "Unidades según la hoja de consumo",
+       {
+        "calculadora": "usado"
+       },
+       true
+      ],
+      [
+       "devuelto",
+       "Unidades devueltas",
+       {
+        "calculadora": "devuelto"
+       }
+      ],
+      [
+       "costo_unitario",
+       "Lo que costó a la clínica",
+       {
+        "calculadora": "costo_unitario"
+       },
+       true
+      ],
+      [
+       "precio_venta_unitario",
+       "Lo que se cobró por unidad",
+       {
+        "calculadora": "precio_venta_unitario"
+       }
+      ],
+      [
+       "total_facturado",
+       "Total cobrado por la línea",
+       {
+        "calculadora": "total_facturado"
+       },
+       true
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "convenios",
    "hoja": "Convenios",
    "area": "Contabilidad y Gerencia",
    "confirmado": true,
-   "nombre": "Seguros y convenios",
-   "pide": "Todas las aseguradoras, también SOAT y particular, con el porcentaje que se suma al costo.",
+   "nombre": "Porcentajes de cada seguro y plan",
+   "pide": "Lo que se suma al costo en EPS, SOAT e internacional, plan por plan. Hoy solo hay dos dichos por el doctor.",
    "cubre": {
-    "auditor": [
-     "Seguros"
-    ],
     "calculadora": [
      "Porcentajes por aseguradora"
     ]
    },
    "entra": {
-    "auditor": "Sale de la tabla «Atenciones»: el nombre debe ser igual al de esta hoja",
     "calculadora": "Pantalla Datos, «Porcentajes por aseguradora»"
    },
    "tablas": [
@@ -1335,10 +1214,24 @@
        "aseguradora",
        "El mismo nombre en todas las hojas",
        {
-        "auditor": "cobertura",
         "calculadora": "aseguradora"
        },
        true
+      ],
+      [
+       "tipo_seguro",
+       "EPS, SOAT, internacional o particular",
+       {
+        "calculadora": "tipo_seguro"
+       },
+       true
+      ],
+      [
+       "plan",
+       "Nombre del plan, o vacío si es igual para todos",
+       {
+        "calculadora": "plan"
+       }
       ],
       [
        "categoria",
@@ -1364,7 +1257,7 @@
       ],
       [
        "impuesto",
-       "En porcentaje",
+       "IGV que se suma, en porcentaje. Confirmar si va en SOAT",
        {
         "calculadora": "impuesto"
        }
@@ -1396,6 +1289,72 @@
        {
         "calculadora": "aprobacion_automatica"
        }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exclusiones",
+   "hoja": "Exclusiones de seguros",
+   "area": "Seguros y convenios",
+   "nombre": "Lo que no cubre cada seguro",
+   "pide": "La lista detallada. Ya van escritas las reglas generales que explicó el doctor.",
+   "cubre": {
+    "auditor": [
+     "Exclusiones de cada seguro"
+    ]
+   },
+   "entra": {
+    "auditor": "Los avisos de cobertura de cada atención. Se ajustan en el código, no se importan"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "seguro",
+       "Tipo de seguro",
+       {},
+       true
+      ],
+      [
+       "regla_actual",
+       "Cómo funciona hoy",
+       {},
+       true
+      ],
+      [
+       "no_cubre",
+       "Qué más no cubre",
+       {},
+       true
+      ],
+      [
+       "salvo",
+       "Cuándo sí lo cubre",
+       {}
+      ]
+     ],
+     "filas": [
+      [
+       "SOAT",
+       "Solo lo relacionado con el accidente de tránsito"
+      ],
+      [
+       "EPS",
+       "Cubre de todo"
+      ],
+      [
+       "Accidentes personales",
+       "Solo accidentes, no enfermedades"
+      ],
+      [
+       "SCTR",
+       "Solo accidentes de trabajo"
+      ],
+      [
+       "Internacional",
+       "Sin reglas todavía"
       ]
      ]
     }
@@ -1545,13 +1504,13 @@
   },
   {
    "id": "cuenta",
-   "hoja": "Cuenta de la ONG",
+   "hoja": "Cuentas de la ONG",
    "area": "Contabilidad y Gerencia",
-   "nombre": "Cuenta para donaciones",
-   "pide": "La cuenta a nombre de la ONG, confirmada por el banco. Estos datos sí se publican.",
+   "nombre": "Cuentas para donaciones",
+   "pide": "Una en soles y otra en dólares, a nombre de la ONG y confirmadas por el banco. Se publican.",
    "cubre": {
     "ong": [
-     "Cuenta para donaciones"
+     "Cuentas para donaciones"
     ]
    },
    "entra": {
@@ -1560,6 +1519,14 @@
    "tablas": [
     {
      "campos": [
+      [
+       "moneda",
+       "PEN o USD. Una fila por cuenta",
+       {
+        "ong": "accounts"
+       },
+       true
+      ],
       [
        "titular",
        "Titular de la cuenta",
@@ -1573,14 +1540,6 @@
        "Banco",
        {
         "ong": "bank"
-       },
-       true
-      ],
-      [
-       "moneda",
-       "PEN o USD",
-       {
-        "ong": "currency"
        },
        true
       ],
@@ -1629,11 +1588,8 @@
    "hoja": "Sedes",
    "area": "Gerencia",
    "nombre": "Sedes, farmacias y servicios",
-   "pide": "Los nombres oficiales, para que los tres sistemas digan lo mismo.",
+   "pide": "Los nombres oficiales, para que la Calculadora y Jet Farm digan lo mismo.",
    "cubre": {
-    "auditor": [
-     "Sedes y servicios"
-    ],
     "calculadora": [
      "Sedes y servicios"
     ],
@@ -1642,7 +1598,6 @@
     ]
    },
    "entra": {
-    "auditor": "Sale de la tabla «Atenciones»",
     "calculadora": "Se configura al implementar",
     "jet-farm": "Sale de la tabla «Pedidos de farmacia»"
    },
@@ -1653,7 +1608,6 @@
        "sede",
        "Nombre oficial",
        {
-        "auditor": "sede",
         "calculadora": "sede"
        },
        true
@@ -1669,7 +1623,6 @@
        "servicios",
        "Servicios que atiende",
        {
-        "auditor": "servicio",
         "calculadora": "servicio"
        },
        true
@@ -1780,8 +1733,8 @@
    "hoja": "Importación",
    "area": "Gerencia",
    "confirmado": true,
-   "nombre": "La jeringa electrónica que se importará",
-   "pide": "El modelo exacto. Con él se consultan los permisos de DIGEMID y aduanas.",
+   "nombre": "La jeringa eléctrica de la compra de prueba",
+   "pide": "El modelo exacto. Con él se pide la cotización y se consultan los permisos.",
    "cubre": {
     "jet-farm": [
      "Trámites de importación"
@@ -1858,11 +1811,76 @@
    ]
   },
   {
+   "id": "reglas-compra",
+   "hoja": "Reglas de compra",
+   "area": "Gerencia",
+   "nombre": "Reglas de compra y venta de Jet Farm",
+   "pide": "Ya van escritas con nuestra propuesta. Falta sobre todo el margen de venta.",
+   "cubre": {
+    "jet-farm": [
+     "Reglas de compra"
+    ]
+   },
+   "entra": {
+    "jet-farm": "Menú Más, «Pendientes por área», y el margen de venta"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "tema",
+       "Qué se decide",
+       {},
+       true
+      ],
+      [
+       "propuesta",
+       "Cómo funciona hoy",
+       {},
+       true
+      ],
+      [
+       "decision",
+       "Sí, o el cambio",
+       {},
+       true
+      ]
+     ],
+     "filas": [
+      [
+       "Margen de venta",
+       "Sin definir: hoy se muestra solo el costo"
+      ],
+      [
+       "Certificado sanitario",
+       "Sin definir: ¿se tramita antes o después de pagar el adelanto?"
+      ],
+      [
+       "Evaluar proveedores",
+       "Calidad, puntualidad y precio pesan igual"
+      ],
+      [
+       "Plazo para pagar",
+       "30 días desde la factura, si el proveedor no indica otro"
+      ],
+      [
+       "Mora por atraso",
+       "Desde el tercer día, con el porcentaje y el tope del contrato"
+      ],
+      [
+       "Comparar precios",
+       "Siempre sin IGV"
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "contacto",
    "hoja": "Contacto de las webs",
    "area": "Gerencia",
    "nombre": "Correo, WhatsApp y teléfono de cada web",
-   "pide": "Una fila por web: ONG, Aviación y Droguería. Se publican.",
+   "pide": "Por ahora basta una sola atención para las tres. Se publican.",
    "cubre": {
     "ong": [
      "Contacto"
@@ -1886,7 +1904,7 @@
      "campos": [
       [
        "web",
-       "ONG, Aviación o Droguería",
+       "ONG, Aviación, Droguería o «Todas»",
        {},
        true
       ],
@@ -1940,8 +1958,8 @@
    "id": "lanzamiento",
    "hoja": "Lanzamiento",
    "area": "Gerencia",
-   "nombre": "Visto bueno para lanzar cada web",
-   "pide": "Una fila por web, cuando lo demás esté completo.",
+   "nombre": "Dominio y visto bueno de cada web",
+   "pide": "Una dirección propia para cada una, y el visto bueno cuando lo demás esté completo.",
    "cubre": {
     "ong": [
      "Aparecer en Google"
@@ -1985,11 +2003,110 @@
    ]
   },
   {
+   "id": "aviones",
+   "hoja": "Aviones",
+   "area": "Gerencia",
+   "nombre": "Aviones y velocidades",
+   "pide": "Para confirmar los tiempos de vuelo que hoy se calculan con velocidades de referencia.",
+   "cubre": {
+    "aviacion": [
+     "Aviones y velocidades"
+    ]
+   },
+   "entra": {
+    "aviacion": "Archivo app.js"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "avion",
+       "Tipo de avión",
+       {},
+       true
+      ],
+      [
+       "velocidad_km_h",
+       "Velocidad de crucero",
+       {},
+       true
+      ],
+      [
+       "alcance_km",
+       "Hasta dónde llega sin escala",
+       {}
+      ],
+      [
+       "servicio",
+       "Aeromédico, chárter o ambos",
+       {},
+       true
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "difusion",
+   "hoja": "Contactos",
+   "area": "Gerencia",
+   "nombre": "A quién presentar las webs",
+   "pide": "Posibles donantes para la ONG, y aseguradoras y agencias de turismo para Aviación.",
+   "cubre": {
+    "ong": [
+     "Posibles donantes"
+    ],
+    "aviacion": [
+     "Aseguradoras y agencias"
+    ]
+   },
+   "entra": {
+    "ong": "Se usa para las invitaciones. No se publica",
+    "aviacion": "Se usa para las presentaciones. No se publica"
+   },
+   "tablas": [
+    {
+     "campos": [
+      [
+       "para",
+       "ONG o Aviación",
+       {},
+       true
+      ],
+      [
+       "tipo",
+       "Donante, aseguradora o agencia",
+       {},
+       true
+      ],
+      [
+       "nombre",
+       "Persona o empresa",
+       {},
+       true
+      ],
+      [
+       "correo",
+       "Correo de contacto",
+       {},
+       true
+      ],
+      [
+       "acepta_correos",
+       "Si aceptó recibir mensajes: sí o no",
+       {},
+       true
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "empresas",
    "hoja": "Empresas",
    "area": "Legal",
    "nombre": "Ficha RUC y estatuto",
-   "pide": "Solo dos empresas: la ONG y Jet Farm. Aviación y Droguería usan el mismo RUC, así que basta una vez.",
+   "pide": "Solo dos empresas: la ONG y Jet Farm. Aviación y Droguería muestran el mismo RUC, pero una dice «Jet Farm» y la otra «JETFAR».",
    "cubre": {
     "ong": [
      "Datos legales"
@@ -2073,7 +2190,7 @@
    "hoja": "Libro de Reclamaciones",
    "area": "Legal",
    "nombre": "Libro de Reclamaciones",
-   "pide": "Una fila por empresa.",
+   "pide": "Un correo que los reciba y una persona que responda. Legal confirma si a la ONG le toca.",
    "cubre": {
     "ong": [
      "Libro de Reclamaciones"
@@ -2178,60 +2295,63 @@
  ],
  "proyectos": {
   "auditor": {
-   "cambio": "2026-12-23T12:54:17-05:00",
+   "cambio": "2026-12-28T14:39:05-05:00",
    "falta": [
     {
-     "categoria": "Lo que registra el médico",
+     "categoria": "Manual",
+     "nombre": "Manual de la clínica",
+     "estado": "Falta",
+     "hoy": "Vacío",
+     "listo": true,
+     "ya": "47 diagnósticos cargados",
+     "real": "Los diagnósticos más frecuentes, con lo que debe constar en cada uno",
+     "uso": "Decide qué falta en cada historia",
+     "quien": "Auditoría médica"
+    },
+    {
+     "categoria": "Manual",
+     "nombre": "Segunda parte del manual",
+     "estado": "Falta",
+     "hoy": "Todavía no se entrega",
+     "real": "Los 50 diagnósticos siguientes",
+     "uso": "Cubre los casos que hoy no tienen ficha",
+     "quien": "Auditoría médica",
+     "listo": false
+    },
+    {
+     "categoria": "Manual",
+     "nombre": "Criterios médicos",
+     "estado": "Generado",
+     "hoy": "Propuestos por nosotros: límites de los avisos, medicinas de cada grupo y antibióticos en SOAT. El manual da dos límites de Glasgow",
+     "real": "La decisión del doctor sobre cada criterio, empezando por el límite de Glasgow que vale",
+     "uso": "Los avisos siguen lo que la clínica decide",
+     "quien": "Auditoría médica",
+     "listo": false
+    },
+    {
+     "categoria": "Seguros",
+     "nombre": "Exclusiones de cada seguro",
+     "estado": "Parcial",
+     "hoy": "Las reglas generales que explicó el doctor",
+     "real": "La lista detallada de lo que no cubren SOAT, EPS y los demás",
+     "uso": "Avisa qué debe pagar el paciente",
+     "quien": "Seguros y convenios",
+     "listo": false
+    },
+    {
+     "categoria": "Atenciones y personas",
      "nombre": "Atenciones",
      "estado": "Smoke",
-     "hoy": "50 atenciones inventadas",
-     "real": "Atenciones de la clínica con servicio, diagnóstico y seguro, sin nombre ni documento del paciente",
-     "uso": "Es la lista que se revisa",
-     "quien": "Admisión",
+     "hoy": "56 casos de prueba, ninguno de un paciente real",
+     "real": "Conexión con el sistema de historias clínicas",
+     "uso": "El médico trabaja con sus propios pacientes",
+     "quien": "Sistemas",
      "listo": false
     },
     {
-     "categoria": "Lo que registra el médico",
-     "nombre": "Historias clínicas",
-     "estado": "Smoke",
-     "hoy": "50 historias inventadas",
-     "real": "Lo que el médico escribió en cada atención: anamnesis, antecedentes y alergias",
-     "uso": "Ahí se busca la frase que cumple cada requisito",
-     "listo": false
-    },
-    {
-     "categoria": "Lo que registra el médico",
-     "nombre": "Órdenes y consumos",
-     "estado": "Smoke",
-     "hoy": "160 órdenes inventadas",
-     "real": "Recetas, exámenes y hoja de consumo de esas mismas atenciones",
-     "uso": "Es lo que la historia tiene que justificar",
-     "listo": false
-    },
-    {
-     "categoria": "Lo que registra el médico",
-     "nombre": "Seguros",
-     "estado": "Smoke",
-     "hoy": "De prueba: Andino v1, Valle v2, Particular y SOAT",
-     "real": "Los nombres de todas las aseguradoras, con SOAT y particular",
-     "uso": "Cada seguro puede tener sus propias reglas",
-     "quien": "Contabilidad y Gerencia",
-     "listo": false
-    },
-    {
-     "categoria": "Lo que registra el médico",
-     "nombre": "Sedes y servicios",
-     "estado": "Smoke",
-     "hoy": "Nombres de trabajo: Cusco y Valle",
-     "real": "Los nombres oficiales de las sedes y servicios",
-     "uso": "Ordena y busca las atenciones",
-     "quien": "Gerencia",
-     "listo": false
-    },
-    {
-     "categoria": "Lo que registra el médico",
+     "categoria": "Atenciones y personas",
      "nombre": "Médicos",
-     "estado": "Smoke",
+     "estado": "Falta",
      "hoy": "Cada uno escribe su nombre al guardar",
      "real": "La lista de médicos, con su CMP y especialidad",
      "uso": "Cada registro queda a nombre de quien lo hizo",
@@ -2239,39 +2359,11 @@
      "listo": false
     },
     {
-     "categoria": "Lo que se debe cumplir",
-     "nombre": "Reglas del manual médico",
-     "estado": "Smoke",
-     "hoy": "20 reglas inventadas",
-     "real": "El manual médico: qué debe constar para cada diagnóstico y orden",
-     "uso": "Decide si una atención se puede registrar",
-     "listo": false
-    },
-    {
-     "categoria": "Lo que se debe cumplir",
-     "nombre": "Límites de los avisos",
-     "estado": "Generado",
-     "hoy": "Propuestos por nosotros: intervalos, días de tratamiento, signos vitales y edad",
-     "real": "Los límites que apruebe Auditoría médica: cada cuántas horas, cuántos días y qué signos vitales son posibles",
-     "uso": "El médico corrige o acepta un dato poco creíble antes de guardar",
-     "quien": "Auditoría médica",
-     "listo": false
-    },
-    {
-     "categoria": "Lo que se debe cumplir",
-     "nombre": "Diagnósticos principales",
-     "estado": "Smoke",
-     "hoy": "338 códigos CIE-10 reales, con frecuencias inventadas",
-     "real": "Los 50 que más atiende la clínica",
-     "uso": "Dice por cuáles reglas empezar",
-     "listo": false
-    },
-    {
-     "categoria": "Productos",
+     "categoria": "Atenciones y personas",
      "nombre": "Medicamentos, estudios y materiales",
-     "estado": "Smoke",
-     "hoy": "444 productos y estudios de prueba",
-     "real": "La lista de Farmacia y Logística, con el código que ya usan",
+     "estado": "Generado",
+     "hoy": "376 nombres para reconocer lo escrito, sin los códigos de la clínica",
+     "real": "La lista de Farmacia, Laboratorio e Imágenes, con el código que ya usan",
      "uso": "Reconoce lo que el médico ordenó",
      "quien": "Farmacia y Logística",
      "listo": false
@@ -2279,13 +2371,13 @@
    ]
   },
   "calculadora": {
-   "cambio": "2026-12-23T17:30:50+00:00",
+   "cambio": "2026-12-28T22:19:43+00:00",
    "falta": [
     {
      "categoria": "Productos y proveedores",
      "nombre": "Catálogo de productos",
      "estado": "Smoke",
-     "hoy": "211 productos inventados: M101 a M200 y C201 en adelante",
+     "hoy": "106 productos inventados, además del material quirúrgico real",
      "real": "La lista de productos de Farmacia, con su código, nombre, presentación y categoría",
      "uso": "Admisión elige de esta lista lo que pide el médico",
      "quien": "Farmacia y Sistemas",
@@ -2294,9 +2386,9 @@
     {
      "categoria": "Productos y proveedores",
      "nombre": "Material quirúrgico y osteosíntesis",
-     "estado": "Smoke",
-     "hoy": "13 materiales de osteosíntesis inventados",
-     "real": "La lista de placas, tornillos y sets, con medida, zona del cuerpo y si se pueden devolver",
+     "estado": "Parcial",
+     "hoy": "118 materiales reales de las compras 2026, sin costos, y la opción de escribir lo que no está en el catálogo",
+     "real": "De cada material: medida, zona del cuerpo y si se puede devolver",
      "uso": "El médico pide el material exacto de cada cirugía",
      "quien": "Traumatología, Centro quirúrgico y proveedores",
      "listo": false
@@ -2304,29 +2396,29 @@
     {
      "categoria": "Productos y proveedores",
      "nombre": "Proveedores",
-     "estado": "Smoke",
-     "hoy": "Tres nombres inventados: Andes Médica, Suministros Sur, Nexo Salud",
-     "real": "Los proveedores actuales, con RUC, contacto y qué vende cada uno",
+     "estado": "Parcial",
+     "hoy": "La clínica entregó sus compras de material quirúrgico de 2026, que no se publican. Traen nombre y RUC. Faltan los contactos",
+     "real": "El correo y teléfono de ventas de cada uno",
      "uso": "Cada solicitud llega a quien vende ese material",
-     "quien": "Logística",
+     "quien": "Contabilidad",
      "listo": false
     },
     {
      "categoria": "Precios",
      "nombre": "Histórico de compras y precios",
-     "estado": "Smoke",
-     "hoy": "Un precio por producto y proveedor, calculado con una fórmula",
-     "real": "Lo que la clínica ya pagó: fecha, producto, proveedor, cantidad y precio de cada factura",
+     "estado": "Parcial",
+     "hoy": "La clínica entregó sus compras de material quirúrgico de 2026, que no se publican. Falta lo de Farmacia",
+     "real": "Las compras de Farmacia de los últimos 12 meses",
      "uso": "Permite saber si una cotización está cara",
-     "quien": "Farmacia y Logística",
+     "quien": "Contabilidad",
      "listo": false
     },
     {
      "categoria": "Precios",
      "nombre": "Porcentajes por aseguradora",
-     "estado": "Smoke",
-     "hoy": "Andino +20 % y Valle +8 %, inventados. «Sin matriz» muestra qué pasa cuando falta",
-     "real": "El porcentaje que se suma al costo según el convenio de cada seguro, con descuento, impuesto y cobertura",
+     "estado": "Parcial",
+     "hoy": "Pacífico +10 % y Rímac +15 %, como dijo el doctor. Otros SOAT y EPS +10 % e internacional +15 %, por referencia. Andino, Valle y «Sin matriz» son de las atenciones de prueba",
+     "real": "El porcentaje de cada seguro y de cada plan, y si lleva IGV",
      "uso": "Con esto el precio sale solo, también de madrugada",
      "quien": "Contabilidad y Gerencia",
      "listo": false
@@ -2338,7 +2430,7 @@
      "hoy": "50 atenciones inventadas, AT-401 a AT-450",
      "real": "10 atenciones ya cobradas, sin datos del paciente: qué se pidió, usó y devolvió, y cuánto se facturó",
      "uso": "Comprueba que la calculadora llega al mismo total que la clínica",
-     "quien": "Admisión, Materiales y Contabilidad",
+     "quien": "Contabilidad",
      "listo": false
     },
     {
@@ -2354,8 +2446,8 @@
     {
      "categoria": "Personas",
      "nombre": "Usuarios y responsables",
-     "estado": "Smoke",
-     "hoy": "El selector «Ver como» simula las áreas",
+     "estado": "Parcial",
+     "hoy": "Hay cuentas para la clínica y sus proveedores. Adentro, un menú simula las áreas",
      "real": "Quién entra por cada área y turno, con su correo institucional y qué puede aprobar",
      "uso": "Cada persona tendrá su acceso y verá solo lo suyo",
      "quien": "Gerencia",
@@ -2374,7 +2466,7 @@
    ]
   },
   "jet-farm": {
-   "cambio": "2026-12-23T17:39:59+00:00",
+   "cambio": "2026-12-26T13:14:08+00:00",
    "falta": [
     {
      "categoria": "Productos y proveedores",
@@ -2389,21 +2481,21 @@
     {
      "categoria": "Productos y proveedores",
      "nombre": "Proveedores",
-     "estado": "Smoke",
-     "hoy": "3 proveedores nacionales y 1 del exterior",
-     "real": "Los proveedores actuales de la clínica, con país y contacto de ventas",
+     "estado": "Parcial",
+     "hoy": "El Excel de compras trae nombre y RUC. Faltan los contactos",
+     "real": "El correo de ventas de cada uno, y su país",
      "uso": "A ellos se les pide cotización y se les evalúa",
-     "quien": "Logística",
+     "quien": "Contabilidad",
      "listo": false
     },
     {
      "categoria": "Productos y proveedores",
      "nombre": "Precios anteriores",
-     "estado": "Smoke",
-     "hoy": "6 meses de ofertas por producto y proveedor",
-     "real": "Las compras de los últimos 12 meses: fecha, proveedor, cantidad y precio",
+     "estado": "Parcial",
+     "hoy": "Ya lee el Excel de compras de material quirúrgico de 2026, que no se publica. Falta lo de Farmacia",
+     "real": "Las compras de Farmacia de los últimos 12 meses",
      "uso": "Compara mes a mes y calcula el precio esperado",
-     "quien": "Farmacia y Logística",
+     "quien": "Contabilidad",
      "listo": false
     },
     {
@@ -2429,9 +2521,9 @@
     {
      "categoria": "Compras en curso",
      "nombre": "Trámites de importación",
-     "estado": "Smoke",
-     "hoy": "Trámites de la jeringa electrónica",
-     "real": "El modelo exacto de la jeringa y los permisos de DIGEMID y aduanas que necesita",
+     "estado": "Parcial",
+     "hoy": "La compra de prueba está preparada: jeringa eléctrica, ceftriaxona y ciprofloxacino. Falta el modelo y la cotización",
+     "real": "El modelo exacto de la jeringa y si el certificado sanitario va antes del adelanto",
      "uso": "Sigue la importación hasta que llega al almacén",
      "quien": "Gerencia y Logística",
      "listo": false
@@ -2475,17 +2567,27 @@
      "uso": "Cada orden queda a nombre de quien la aprobó",
      "quien": "Gerencia",
      "listo": false
+    },
+    {
+     "categoria": "Personas y sedes",
+     "nombre": "Reglas de compra",
+     "estado": "Generado",
+     "hoy": "Propuestas por nosotros: calidad, puntualidad y precio pesan igual, y las facturas vencen a 30 días. Falta el margen de venta",
+     "real": "El margen de venta y el visto bueno a cada regla",
+     "uso": "Compara proveedores y pone precio como la clínica decide",
+     "quien": "Gerencia",
+     "listo": false
     }
    ]
   },
   "ong": {
-   "cambio": "2026-12-22T21:15:41+00:00",
+   "cambio": "2026-12-26T13:11:13+00:00",
    "falta": [
     {
-     "nombre": "Cuenta para donaciones",
+     "nombre": "Cuentas para donaciones",
      "estado": "Falta",
-     "hoy": "Vacía. La página para donar ya está hecha",
-     "real": "Titular, banco y CCI confirmados",
+     "hoy": "Vacías. La página para donar ya está hecha",
+     "real": "Una cuenta en soles y otra en dólares, con titular, banco y CCI",
      "uso": "Recibir donaciones",
      "listo": false
     },
@@ -2515,6 +2617,14 @@
      "listo": false
     },
     {
+     "nombre": "Posibles donantes",
+     "estado": "Falta",
+     "hoy": "La lista todavía no se entrega",
+     "real": "Personas y empresas a quienes escribir",
+     "uso": "Invitarlos a donar",
+     "listo": false
+    },
+    {
      "nombre": "Libro de Reclamaciones",
      "estado": "Generado",
      "hoy": "La hoja está hecha, pero todavía no recibe reclamos",
@@ -2533,7 +2643,7 @@
    ]
   },
   "aviacion": {
-   "cambio": "2026-12-22T21:15:42+00:00",
+   "cambio": "2026-12-26T13:11:17+00:00",
    "falta": [
     {
      "nombre": "WhatsApp",
@@ -2574,6 +2684,22 @@
      "real": "Logo final y fotos propias",
      "uso": "Mostrar los aviones y el servicio reales",
      "quien": "Marketing",
+     "listo": false
+    },
+    {
+     "nombre": "Aviones y velocidades",
+     "estado": "Generado",
+     "hoy": "Tiempos calculados con velocidades de referencia",
+     "real": "Tipo y velocidad de cada avión",
+     "uso": "Dar un tiempo de vuelo confiable",
+     "listo": false
+    },
+    {
+     "nombre": "Aseguradoras y agencias",
+     "estado": "Falta",
+     "hoy": "Los contactos todavía no se entregan",
+     "real": "Correos de aseguradoras y agencias de turismo",
+     "uso": "Presentarles el servicio",
      "listo": false
     },
     {

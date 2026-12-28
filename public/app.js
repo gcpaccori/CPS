@@ -4,29 +4,35 @@
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
   const hora = iso => new Date(iso).toLocaleString('es-PE', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Lima' })
   const GRUPOS = [['sistemas', 'Sistemas internos'], ['sitios', 'Sitios web']]
-  let fichas = [], pedidos = [], avance = {}, al = null, envivo = false
+  let fichas = [], pedidos = [], avance = {}, al = null, envivo = false, leido = false, sacadas = 0
 
   const externo = (url, texto, clase) => `<a class="${clase}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${texto}</a>`
   const faltan = p => avance[p.id].falta.filter(x => !x.listo).length
   const frase = p => {
     const n = faltan(p), sistema = p.grupo === 'sistemas'
     if (!n) return sistema ? 'Ya tiene todos sus datos reales' : 'Listo para publicarse'
-    const cosa = sistema ? (n === 1 ? 'dato real' : 'datos reales') : (n === 1 ? 'punto para publicarlo' : 'puntos para publicarlo')
+    const cosa = sistema ? (n === 1 ? 'dato real' : 'datos reales') : (n === 1 ? 'punto por completar' : 'puntos por completar')
     return `${n === 1 ? 'Falta' : 'Faltan'} ${n} ${cosa}`
   }
 
-  // La imagen guardada se ve al instante. Encima solo se pone la del sitio publicado cuando ya cargó completa.
+  // Nunca se muestra una versión anterior: la imagen guardada solo vale si el proyecto no cambió después de sacarla.
+  // Si cambió, se espera la del sitio publicado.
   const actuales = new Map()
-  const imagen = p => `<img src="${esc(actuales.get(p.id) || `/miniaturas/${p.id}.jpg`)}" data-mini="${p.id}" alt="" width="1440" height="900">`
-  function renovarMiniaturas() {
-    for (const p of fichas) {
-      const nueva = new Image()
-      nueva.onload = () => {
-        actuales.set(p.id, nueva.src)
-        document.querySelectorAll(`[data-mini="${p.id}"]`).forEach(i => { i.src = nueva.src })
-      }
-      nueva.src = `/api/miniatura?id=${p.id}&v=${Date.parse(avance[p.id].cambio)}`
-    }
+  const vale = p => leido && Date.parse(avance[p.id].cambio) < sacadas
+  const imagen = p => {
+    const src = actuales.get(p.id) || (vale(p) && `/miniaturas/${p.id}.jpg`)
+    return `<span class="foto" data-mini="${p.id}">${src ? `<img src="${esc(src)}" alt="" width="1440" height="900">` : ''}</span>`
+  }
+  function ponerMiniatura(p, src) {
+    actuales.set(p.id, src)
+    document.querySelectorAll(`[data-mini="${p.id}"]`).forEach(m => { m.outerHTML = imagen(p) })
+  }
+  function pedirMiniatura(p, intento = 1) {
+    const nueva = new Image()
+    nueva.onload = () => ponerMiniatura(p, nueva.src)
+    // Tras 3 intentos queda la guardada, que es mejor que un hueco.
+    nueva.onerror = () => intento < 3 ? setTimeout(() => pedirMiniatura(p, intento + 1), 3000 * intento) : ponerMiniatura(p, `/miniaturas/${p.id}.jpg`)
+    nueva.src = `/api/miniatura?id=${p.id}&v=${Date.parse(avance[p.id].cambio)}${intento > 1 ? '&i=' + intento : ''}`
   }
 
   const tarjeta = p => `<article class="tarjeta">
@@ -38,13 +44,14 @@
 
   const ESTADOS = [
     ['Smoke', 'Dato inventado. Ocupa el lugar del real para que el sistema ya se pueda usar.'],
+    ['Parcial', 'La clínica ya entregó una parte. Falta completarla.'],
     ['Generado', 'Lo hicimos nosotros y ya se ve. Falta confirmarlo o cambiarlo por lo definitivo.'],
     ['Falta', 'Está vacío. El lugar ya está listo para recibirlo.']
   ]
   const estado = x => { const e = x.listo ? 'Listo' : x.estado; return `<span class="marca-e ${e.toLowerCase()}">${esc(e)}</span>` }
   const COLUMNAS = ['Dato', 'Estado', 'Qué hay hoy', 'Qué falta para que sea real', 'Para qué sirve']
   const fila = x => `<div class="fila" role="row"><span role="cell"><b>${esc(x.nombre)}</b>${x.quien ? `<small>Lo entrega ${esc(x.quien)}</small>` : ''}</span>${
-    [estado(x), x.listo ? 'Completado' : esc(x.hoy), x.listo ? 'Nada' : esc(x.real), esc(x.uso || '')].map((c, i) => `<span role="cell" data-l="${COLUMNAS[i + 1]}">${c}</span>`).join('')}</div>`
+    [estado(x), x.listo ? esc(x.ya || 'Completado') : esc(x.hoy), x.listo ? 'Nada' : esc(x.real), esc(x.uso || '')].map((c, i) => `<span role="cell" data-l="${COLUMNAS[i + 1]}">${c}</span>`).join('')}</div>`
   const tabla = p => {
     const lista = avance[p.id].falta
     const categorias = [...new Set(lista.map(x => x.categoria))]
@@ -66,6 +73,7 @@
     return `<a class="volver" href="#/">Proyectos</a>
     <div class="ficha"><div><h1>${esc(p.nombre)}</h1><p>${esc(p.resumen)}</p>
       <h2>Ya funciona</h2><ul class="estado">${p.funciona.map(x => `<li class="si">${esc(x)}</li>`).join('')}</ul>
+      <h2>Todavía no</h2><ul class="estado">${p.todavia.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <div class="acciones">${externo(p.url, 'Entrar', 'boton')}<span class="nota">Último cambio: ${hora(avance[id].cambio)}</span></div></div>
       <a class="mini" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">${imagen(p)}</a></div>
     <section><div class="cabeza"><h2>${frase(p)}</h2>${sistema ? externo(p.url + p.datos, 'Cargar los datos reales', 'enlace') : ''}</div>${tabla(p)}</section>`
@@ -77,14 +85,15 @@
   const cubiertos = (pedido, id) => (pedido.cubre[id] || []).map(n => avance[id].falta.find(x => x.nombre === n)).filter(Boolean)
   const recibido = pedido => Object.keys(pedido.cubre).every(id => cubiertos(pedido, id).every(x => x.listo))
   const pestanas = actual => `<nav class="vistas" aria-label="Cómo ver los datos">${[['#/datos', 'Pedido único'], ['#/datos/proyectos', 'Por proyecto']].map(([h, t]) => `<a href="${h}"${h === actual ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`
-  const columnas = (t, usan) => `<div class="desliza" tabindex="0" role="region" aria-label="Columnas"><table><thead><tr><th scope="col">Columna</th><th scope="col">Qué va ahí</th>${usan.map(id => `<th scope="col">En ${esc(CORTO[id] || ficha(id).nombre)}</th>`).join('')}</tr></thead>
+  const columnas = (t, usan) => t.filas ? `<div class="desliza" tabindex="0" role="region" aria-label="Por confirmar"><table><thead><tr>${t.campos.map(c => `<th scope="col">${esc(c[1])}</th>`).join('')}</tr></thead>
+    <tbody>${t.filas.map(f => `<tr>${t.campos.map((_, i) => `<td>${esc(f[i] || '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<div class="desliza" tabindex="0" role="region" aria-label="Columnas"><table><thead><tr><th scope="col">Columna</th><th scope="col">Qué va ahí</th>${usan.map(id => `<th scope="col">En ${esc(CORTO[id] || ficha(id).nombre)}</th>`).join('')}</tr></thead>
     <tbody>${t.campos.map(([c, que, en, si]) => `<tr><th scope="row"><code>${esc(c)}</code>${si ? '<small>Obligatoria</small>' : ''}</th><td>${esc(que)}</td>${usan.map(id => `<td>${en[id] ? `<code>${esc(en[id])}</code>` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
   const pedido = x => {
     const usan = Object.keys(x.cubre)
     return `<details class="pedido" id="${x.id}"><summary><span><b>${esc(x.nombre)}</b><small>${esc(x.pide)}</small></span><span class="usan">${usan.map(id => esc(CORTO[id] || ficha(id).nombre)).join(', ')}</span></summary>
       <div class="cuerpo"><p>${recibido(x) ? 'Ya se recibió.' : x.confirmado ? `Lo entrega ${esc(x.area)}, como se dijo en las reuniones.` : `Proponemos que lo entregue ${esc(x.area)}. Falta confirmarlo.`} ${x.formato ? esc(x.formato) : `Va en la hoja «${esc(x.hoja)}» del Excel.`}</p>
-      <h4>Dónde entra</h4><dl class="entra">${usan.map(id => `<div><dt>${esc(CORTO[id] || ficha(id).nombre)}</dt><dd>${esc(x.entra[id])}<small>Hoy: ${esc(cubiertos(x, id).map(y => y.listo ? 'recibido' : y.hoy).join('. ') || 'sin dato')}</small></dd></div>`).join('')}</dl>
-      ${x.tablas.map(t => `<h4>${esc(t.nombre || 'Columnas')}</h4>${columnas(t, usan.filter(id => t.campos.some(c => c[2][id])))}`).join('')}</div></details>`
+      <h4>Dónde entra</h4><dl class="entra">${usan.map(id => `<div><dt>${esc(CORTO[id] || ficha(id).nombre)}</dt><dd>${esc(x.entra[id])}<small>Hoy: ${esc(cubiertos(x, id).map(y => y.listo ? y.ya || 'recibido' : y.hoy).join('. ') || 'sin dato')}</small></dd></div>`).join('')}</dl>
+      ${x.tablas.map(t => `<h4>${esc(t.nombre || (t.filas ? 'Por confirmar' : 'Columnas'))}</h4>${columnas(t, usan.filter(id => t.campos.some(c => c[2][id])))}`).join('')}</div></details>`
   }
 
   function vistaPedido() {
@@ -92,7 +101,7 @@
     // Un dato nuevo en un proyecto que todavía no está en ningún pedido.
     const sueltos = puntos.filter(x => !x.listo && !pedidos.some(q => q.cubre[x.id]?.includes(x.nombre)))
     return `<div class="titulo"><h1>${faltan.length ? `${faltan.length} pedidos a la clínica, sin repetir ninguno` : 'La clínica ya entregó todo'}</h1>
-    <p>Reúnen los ${puntos.filter(x => !x.listo).length} datos que hoy faltan, son smoke o están por confirmar en los ${fichas.length} proyectos. Lo que usan varios se pide una sola vez.</p>
+    <p>Reúnen los ${puntos.filter(x => !x.listo).length} datos que hoy faltan, están a medias, son smoke o quedan por confirmar en los ${fichas.length} proyectos. Lo que usan varios se pide una sola vez.</p>
     <div class="acciones"><button type="button" class="boton" id="excel">Descargar el Excel para llenar</button><span class="nota">Un solo archivo, una hoja por pedido. Sin datos de pacientes.</span></div></div>
     ${pestanas('#/datos')}
     ${[...new Set(pedidos.map(x => x.area))].map(a => `<section><h2>${esc(a)}</h2><div class="tabla">${pedidos.filter(x => x.area === a).map(pedido).join('')}</div></section>`).join('')}
@@ -125,7 +134,7 @@
     const r = await fetch('/respaldo.json')
     if (!r.ok) throw new Error(r.status)
     const guardado = await r.json()
-    fichas = guardado.fichas; pedidos = guardado.pedidos; avance = guardado.proyectos; al = guardado.al
+    sacadas = Date.parse(guardado.miniaturas); fichas = guardado.fichas; pedidos = guardado.pedidos; avance = guardado.proyectos; al = guardado.al
     pintar()
     addEventListener('hashchange', () => pintar(true))
     try {
@@ -137,10 +146,12 @@
       for (const p of fichas) Object.assign(avance[p.id], nuevo.proyectos[p.id])
       // Lo que ya se había abierto para leer sigue abierto.
       const abiertos = [...document.querySelectorAll('details[open]')].map(d => d.id)
+      leido = true
       pintar()
       abiertos.forEach(d => { if ($(d)) $(d).open = true })
-      renovarMiniaturas()
+      fichas.filter(p => !vale(p)).forEach(p => pedirMiniatura(p))
     } catch { /* Sin conexión queda el respaldo, y el pie lo dice. */ }
+    finally { if (!leido) { leido = true; fichas.forEach(p => ponerMiniatura(p, `/miniaturas/${p.id}.jpg`)) } }
   }
   iniciar().catch(() => { $('vista').innerHTML = '<div class="titulo"><h1>No se pudo cargar</h1><p>Revisa tu conexión y vuelve a abrir la página.</p></div>' })
 })()

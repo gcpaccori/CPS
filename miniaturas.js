@@ -28,7 +28,9 @@ await Promise.all(proyectos.map(async p => {
     servidor = await servir(resolve(carpeta, p.repo, p.grupo === 'sistemas' ? 'public' : '.'))
     url = `http://localhost:${servidor.address().port}/${new URL(p.url).search}${(p.muestra || '').slice(1)}`
   }
-  await writeFile(`public/miniaturas/${p.id}.jpg`, await sacar(navegador, url))
+  await writeFile(`public/miniaturas/${p.id}.jpg`, await sacar(navegador, { url, espera: p.espera }))
   servidor?.close()
 }))
 await navegador.close()
+// La página usa estas imágenes solo si el proyecto no cambió después de sacarlas.
+await writeFile('public/miniaturas/fecha.json', JSON.stringify(new Date().toISOString()) + '\n')

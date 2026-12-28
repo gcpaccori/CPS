@@ -16,6 +16,7 @@ test('el respaldo corresponde a las fichas actuales', () => {
 })
 
 test('cada proyecto tiene miniatura, pendientes y fecha', () => {
+  assert.ok(Date.parse(respaldo.miniaturas))
   assert.equal(proyectos.length, 6)
   for (const p of proyectos) {
     assert.ok(existsSync(new URL(`../public/miniaturas/${p.id}.jpg`, import.meta.url)), p.id)
@@ -26,14 +27,15 @@ test('cada proyecto tiene miniatura, pendientes y fecha', () => {
 })
 
 test('cada dato dice su estado y para qué sirve; los de los sistemas, además, su categoría', () => {
-  for (const p of proyectos) assert.ok(respaldo.proyectos[p.id].falta.every(x => ['Smoke', 'Generado', 'Falta'].includes(x.estado) && x.uso), p.id)
+  for (const p of proyectos) assert.ok(respaldo.proyectos[p.id].falta.every(x => ['Smoke', 'Parcial', 'Generado', 'Falta'].includes(x.estado) && x.uso), p.id)
   for (const [id, categorias] of Object.entries(datos)) {
     const lista = respaldo.proyectos[id].falta
     assert.equal(lista.length, Object.values(categorias).flat().length, id)
-    assert.ok(lista.every(x => x.categoria !== 'Otros' && x.estado === (x.nombre === 'Límites de los avisos' ? 'Generado' : 'Smoke')), id)
+    assert.ok(lista.every(x => x.categoria !== 'Otros'), id)
   }
-  const lista = pendientes(de('auditor'), ['const smoke={"reglas":[{},{}],"tabla_nueva":[{}],"diccionario":[{}],"atenciones":[{"sede":"Sur","cobertura":"SOAT"}]};'])
-  assert.deepEqual(lista.filter(x => /Reglas|nueva|Seguros/.test(x.nombre)).map(x => [x.categoria, x.nombre, x.hoy]), [['Lo que registra el médico', 'Seguros', 'De prueba: SOAT'], ['Lo que se debe cumplir', 'Reglas del manual médico', '2 reglas inventadas'], ['Otros', 'tabla_nueva', '1 filas']])
+  const lista = pendientes(de('auditor'), ['const smoke={"fichas":[{"codigo":"I10"},{"codigo":"TC-CABEZA"}],"prestaciones":[],"reglas":[{}],"tabla_nueva":[{}],"diccionario":[{}]};', '[{},{}]'])
+  assert.deepEqual(lista.filter(x => /^Manual|nueva|Atenciones/.test(x.nombre)).map(x => [x.categoria, x.nombre, x.ya || x.hoy, x.listo]),
+    [['Manual', 'Manual de la clínica', '1 diagnósticos cargados', true], ['Atenciones y personas', 'Atenciones', '2 casos de prueba, ninguno de un paciente real', false], ['Otros', 'tabla_nueva', '1 filas', false]])
 })
 
 test('completar un dato en su repositorio lo marca como listo', () => {
@@ -43,8 +45,8 @@ test('completar un dato en su repositorio lo marca como listo', () => {
   assert.equal(listo('aviacion', [config('', true)], 'Aparecer en Google'), true)
   const cfg = v => `// Set verified to true only after checking.\nX({\n  verified: ${v},\n})`
   const html = '<meta name="robots" content="noindex,nofollow">'
-  assert.equal(listo('ong', [cfg(false), cfg(false), cfg(false), html], 'Cuenta para donaciones'), false)
-  assert.equal(listo('ong', [cfg(true), cfg(false), cfg(false), html], 'Cuenta para donaciones'), true)
+  assert.equal(listo('ong', [cfg(false), cfg(false), cfg(false), html], 'Cuentas para donaciones'), false)
+  assert.equal(listo('ong', [cfg(true), cfg(false), cfg(false), html], 'Cuentas para donaciones'), true)
   assert.equal(listo('ong', [cfg(true), cfg(false), cfg(false), ''], 'Aparecer en Google'), true)
   const contacto = 'X({\n  correo: "",\n  whatsapp: "",\n  domicilio: "",\n  autorizacion: "",\n  bpa: ""\n})'
   assert.equal(listo('drogueria', ['c,ejemplo\nA,si\nB,no', contacto, html], 'Productos'), false)
@@ -53,7 +55,7 @@ test('completar un dato en su repositorio lo marca como listo', () => {
 
 test('si un archivo cambia de forma, falla en vez de inventar el avance', () => {
   assert.throws(() => pendientes(de('aviacion'), ['']))
-  assert.throws(() => pendientes(de('auditor'), ['sin tabla']))
+  assert.throws(() => pendientes(de('auditor'), ['sin tabla', '[]']))
 })
 
 test('todo lo pendiente está en el pedido único, y cada pedido dice para qué proyectos es y dónde entra', () => {
@@ -69,6 +71,7 @@ test('todo lo pendiente está en el pedido único, y cada pedido dice para qué 
       const nombre = t.hoja || x.hoja
       assert.ok(nombre.length <= 31 && !/[\\/?*[\]:]/.test(nombre), `Excel no acepta la hoja ${nombre}`)
       assert.equal(new Set(t.campos.map(c => c[0])).size, t.campos.length, x.id)
+      assert.ok((t.filas || []).every(f => f.length <= t.campos.length), x.id)
       assert.ok(t.campos.every(c => Object.keys(c[2]).every(id => x.cubre[id])), x.id)
     }
   }

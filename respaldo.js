@@ -18,7 +18,7 @@ const guardado = Object.fromEntries(proyectos.map(p => {
 // Las columnas del pedido tienen que existir en cada sistema, y ninguna del sistema puede quedar sin pedir.
 const leer = (repo, archivo) => readFileSync(join(carpeta, repo, archivo), 'utf8')
 const columnas = {
-  auditor: [...leer('cps-auditor', 'datos-prueba/diccionario.csv').matchAll(/^\w+,(\w+),/gm)].map(m => m[1]).slice(1).concat('seccion', 'profesional'),
+  auditor: [...leer('cps-auditor', 'datos-prueba/diccionario.csv').matchAll(/^\w+,(\w+),/gm)].map(m => m[1]).slice(1).concat('profesional'),
   calculadora: JSON.parse(leer('cps-calculadora', 'public/datos.js').replace(/^[^=]*=/, '').replace(/;\s*$/, '')).requeridos.flatMap(r => r.campos.map(c => c[0])).concat('sede', 'servicio', 'medico', 'cmp', 'especialidad'),
   'jet-farm': [...leer('jet-farm', 'public/diccionario.js').matchAll(/campos: (\[\[.*\]\])/g)].flatMap(m => [...m[1].matchAll(/\['(\w+)',/g)].map(x => x[1]))
 }
@@ -29,5 +29,5 @@ for (const [id, tiene] of Object.entries(columnas)) {
   if (faltan.length) console.error(`${id}: columnas sin pedir: ${[...new Set(faltan)].join(', ')}`)
   if (sobran.length || faltan.length) process.exitCode = 1
 }
-writeFileSync(new URL('./public/respaldo.json', import.meta.url), JSON.stringify({ al: new Date().toISOString(), fichas: fichas(), pedidos, proyectos: guardado }, null, 1) + '\n')
+writeFileSync(new URL('./public/respaldo.json', import.meta.url), JSON.stringify({ al: new Date().toISOString(), miniaturas: JSON.parse(readFileSync(new URL('./public/miniaturas/fecha.json', import.meta.url))), fichas: fichas(), pedidos, proyectos: guardado }, null, 1) + '\n')
 console.log('Respaldo al día.')
