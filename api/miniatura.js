@@ -4,10 +4,12 @@ import { sacar } from '../lib/miniatura.js'
 import { proyectos } from '../lib/proyectos.js'
 
 // Las 6 miniaturas pueden pedirse a la vez: comparten un navegador. La que dibuja en 3D usa otro, para no frenar a las demás.
+// El programa se descomprime una sola vez: dos a la vez se estorban.
+let binario
 const abiertos = {}
 const clase = p => p.espera ? 'pesado' : 'comun'
 async function navegador(p) {
-  const n = await (abiertos[clase(p)] ??= chromium.executablePath().then(executablePath => playwright.launch({ args: chromium.args, executablePath })))
+  const n = await (abiertos[clase(p)] ??= (binario ??= chromium.executablePath()).then(executablePath => playwright.launch({ args: chromium.args, executablePath })))
   if (n.isConnected()) return n
   delete abiertos[clase(p)]
   return navegador(p)
